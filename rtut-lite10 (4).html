@@ -1,0 +1,2030 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06070a">
+<title>Ртуть Лайт</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500&display=swap">
+<style>
+:root{--bg:#07080c;--tx:#eef1f6;--dim:#8d95a4;--line:rgba(255,255,255,.12);--acc:#9db8ff}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{height:100dvh;background:var(--bg);color:var(--tx);font:400 16px/1.5 Geologica,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;overscroll-behavior:none;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);-webkit-tap-highlight-color:transparent;background-image:radial-gradient(70% 45% at 10% -5%,rgba(150,170,215,.26),transparent 70%),radial-gradient(60% 40% at 100% 105%,rgba(80,110,170,.24),transparent 70%),radial-gradient(40% 30% at 85% 15%,rgba(141,224,208,.07),transparent 70%)}
+button,select,textarea,input{font:inherit;color:var(--tx)}
+button{cursor:pointer}
+:focus-visible{outline:2px solid #bcd0ff;outline-offset:2px}
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.035));border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.26),0 8px 24px rgba(0,0,0,.35)}
+header.glass,form.glass{backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4)}
+.lite .glass{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(24,27,36,.92)}
+header{margin:10px 12px 0;padding:8px 10px;border-radius:22px;display:flex;align-items:center;gap:10px}
+h1{font-weight:500;font-size:17px;letter-spacing:.3px;background:linear-gradient(180deg,#fff,#8e97a6);-webkit-background-clip:text;background-clip:text;color:transparent}
+#st{font-size:12px;color:var(--dim)}
+.sp{flex:1}
+.ib,.rb{display:grid;place-items:center;border:1px solid var(--line);background:rgba(255,255,255,.06);transition:transform .15s,background .2s,color .2s;flex:none}
+.ib{width:40px;height:40px;border-radius:14px}
+.rb{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.08)}
+.ib svg,.rb svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ib:active,.rb:active{transform:scale(.92)}
+.rb.on{background:linear-gradient(180deg,#fff,#aab7d0);color:#0a0b0e}
+#go{background:linear-gradient(160deg,#dfe7fa,#9db8ff);color:#0b1020;box-shadow:0 4px 14px rgba(120,150,230,.4)}
+#go .i-stop{display:none}#go.stop .i-send{display:none}#go.stop .i-stop{display:block}
+.stage{height:118px;display:grid;place-items:center;flex:none;position:relative;transition:height .3s,opacity .3s}
+.kb .stage{height:0;opacity:0;overflow:hidden}
+.ow{position:relative;width:62px;height:62px;transition:transform .7s cubic-bezier(.3,1.4,.5,1);will-change:transform}
+.ow::before{content:"";position:absolute;inset:-34px;border-radius:50%;background:radial-gradient(circle,rgba(190,210,255,.55),transparent 62%);opacity:.26;transition:opacity .6s;animation:halo 5s ease-in-out infinite}
+@keyframes halo{50%{transform:scale(1.14)}}
+.orb{position:absolute;inset:0;background:radial-gradient(circle at 34% 28%,#fff 0,#e1e6ee 15%,#8f98a8 55%,#262a33 100%);box-shadow:inset -7px -9px 14px rgba(0,0,0,.5),inset 5px 5px 11px rgba(255,255,255,.6);animation:drop 7s ease-in-out infinite;contain:layout paint}
+.orb::after{content:"";position:absolute;left:18%;top:13%;width:34%;height:24%;border-radius:50%;background:radial-gradient(rgba(255,255,255,.95),transparent 70%);animation:hl 5s ease-in-out infinite}
+@keyframes drop{0%,100%{border-radius:50% 50% 50% 50%/60% 60% 40% 40%;transform:rotate(0) scale(1,1)}20%{border-radius:42% 58% 46% 54%/54% 44% 56% 46%;transform:rotate(9deg) scale(1.05,.95)}45%{border-radius:58% 42% 55% 45%/44% 58% 42% 56%;transform:rotate(-7deg) scale(.95,1.06)}70%{border-radius:46% 54% 40% 60%/58% 46% 54% 42%;transform:rotate(5deg) scale(1.04,.97)}}
+@keyframes hl{50%{transform:translate(18%,12%) scale(.8)}}
+.ow.think{transform:scale(1.12)}.ow.think .orb{animation-duration:2s}
+.ow.listen{transform:scale(1.25)}.ow.listen::before{opacity:.5}.ow.listen .orb{animation-duration:3s}
+.ow.speak{transform:scale(1.5)}.ow.speak::before{opacity:.9;animation-duration:1.2s}.ow.speak .orb{animation-duration:2.6s}
+.lite .orb,.lite .orb::after,.lite .ow::before{animation:none}
+#chat{flex:1;overflow-y:auto;padding:4px 14px 14px;display:flex;flex-direction:column;gap:10px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#chat::-webkit-scrollbar{width:4px}
+#chat::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:4px}
+.m{max-width:88%;padding:10px 15px;border-radius:20px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15.5px;line-height:1.5;animation:rise .3s ease-out both;contain:layout style}
+.noanim .m{animation:none}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.u{align-self:flex-end;border-bottom-right-radius:6px;background:linear-gradient(150deg,#c9d4ec,#8e9fc4);color:#0b0e16;box-shadow:0 4px 14px rgba(120,140,190,.25)}
+.a{align-self:flex-start;border-bottom-left-radius:6px;background:rgba(255,255,255,.065);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.src{display:inline-block;margin-top:8px;padding:2px 9px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);font-size:11px;color:var(--dim)}
+.th{display:block;margin-bottom:6px;font-size:12px;color:var(--dim);font-style:italic}
+.u .th,.u .src{color:#3a4560}
+.err{color:#ffb3b3}
+.tr{display:block;margin:0 0 8px;font-size:12px;color:var(--dim)}
+.tr summary{cursor:pointer;font-style:italic}
+.tr div{margin:2px 0 0 8px}
+.ph{display:block;max-width:160px;border-radius:12px;margin-top:6px}
+#cap{min-height:20px;text-align:center;font-size:14px;color:#c5cddc;padding:0 16px}
+#pend{display:none;align-items:center;gap:10px;margin:0 12px 6px;padding:8px 10px;border-radius:18px;background:rgba(255,255,255,.1);border:1px solid var(--line)}
+#pend img{width:44px;height:44px;object-fit:cover;border-radius:10px}
+#pend span{flex:1;font-size:13px;color:var(--dim)}
+#pend button{border:0;background:none;font-size:18px}
+form{margin:0 12px 12px;padding:6px;border-radius:28px;display:flex;gap:6px;align-items:flex-end;transition:box-shadow .25s}
+form:focus-within{box-shadow:inset 0 1px 0 rgba(255,255,255,.26),0 0 0 1px rgba(157,184,255,.5),0 8px 30px rgba(100,130,220,.2)}
+#in{flex:1;resize:none;max-height:120px;background:transparent;border:0;padding:11px 6px;outline:0;font-size:16px}
+#in::placeholder{color:var(--dim)}
+.lks{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.lks a,.lks button{padding:6px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.09);color:var(--tx);font-size:13px;text-decoration:none;transition:transform .15s,background .2s}
+.lks a:active,.lks button:active{transform:scale(.95);background:rgba(255,255,255,.2)}
+.code{margin-top:8px;border-radius:14px;overflow:hidden;background:rgba(0,0,0,.35);border:1px solid var(--line)}
+.ch{display:flex;gap:6px;align-items:center;padding:6px 8px;background:rgba(255,255,255,.08)}
+.ch span{flex:1;font-size:12.5px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ch button{border:1px solid var(--line);background:rgba(255,255,255,.1);border-radius:10px;padding:5px 10px;font-size:12.5px}
+.code pre{margin:0;padding:10px 12px;max-height:260px;overflow:auto;font:12.5px/1.5 ui-monospace,Menlo,monospace;white-space:pre;user-select:text;-webkit-user-select:text;color:#dfe6f3}
+#scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .3s;z-index:4}
+#scrim.on{opacity:1;pointer-events:auto}
+.panel,.panel.glass{position:fixed;z-index:5;background:rgba(14,16,22,.97);border:1px solid var(--line);transition:transform .32s cubic-bezier(.3,1,.4,1);overflow:auto;overscroll-behavior:contain;will-change:transform;backdrop-filter:none}
+#dr{top:0;bottom:0;left:0;width:80%;max-width:320px;padding:calc(14px + env(safe-area-inset-top)) 14px 14px;transform:translateX(-105%);border-radius:0 26px 26px 0}
+#dr.on{transform:none}
+#sh{left:10px;right:10px;bottom:10px;max-height:84%;padding:16px;border-radius:28px;transform:translateY(115%)}
+#sh.on{transform:none}
+.ptitle{font-weight:500;font-size:17px;margin-bottom:10px}
+#newc{width:100%;padding:12px;border-radius:16px;margin-bottom:10px;border:1px solid rgba(255,255,255,.3);background:linear-gradient(160deg,#dfe7fa,#9db8ff);color:#0b1020;font-weight:500}
+.ci{display:flex;align-items:center;gap:6px;border-radius:14px;padding:4px 4px 4px 12px;margin-bottom:4px}
+.ci.on{background:rgba(157,184,255,.16)}
+.ci span{flex:1;padding:8px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
+.ci button{width:36px;height:36px;border:0;background:none;font-size:20px;color:var(--dim)}
+.row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.row span{flex:1;display:block}
+.row b{font-weight:500;display:block}
+.row small{color:var(--dim);font-size:12.5px;line-height:1.3;display:block}
+.row input[type=checkbox]{appearance:none;-webkit-appearance:none;width:46px;height:28px;border-radius:14px;background:rgba(255,255,255,.14);position:relative;flex:none;transition:background .25s}
+.row input[type=checkbox]::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#cfd5e0;transition:transform .25s,background .25s}
+.row input[type=checkbox]:checked{background:#8fa8dc}
+.row input[type=checkbox]:checked::after{transform:translateX(18px);background:#fff}
+#kb{width:100%;height:84px;margin-top:6px;border-radius:14px;padding:10px;background:rgba(0,0,0,.3);border:1px solid var(--line);resize:vertical}
+#am{position:fixed;left:14px;bottom:calc(84px + env(safe-area-inset-bottom));display:none;flex-direction:column;gap:6px;padding:8px;border-radius:18px;z-index:3;background:rgba(16,18,24,.96);border:1px solid var(--line)}
+#am.on{display:flex}
+#am button{padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.08);text-align:left;font-size:14px}
+#am button.plugin-entry{background:linear-gradient(145deg,rgba(157,184,255,.2),rgba(255,255,255,.07));border-color:rgba(157,184,255,.35)}
+#pg{left:10px;right:10px;bottom:10px;max-height:88%;padding:17px;border-radius:28px;transform:translateY(115%)}
+#pg.on{transform:none}
+.pg-intro{font-size:13px;color:var(--dim);margin:-3px 0 12px;line-height:1.45}
+.pg-list{display:grid;grid-template-columns:1fr;gap:8px}
+.pg-tool{width:100%;display:flex;align-items:flex-start;gap:11px;padding:12px;border-radius:17px;border:1px solid var(--line);background:rgba(255,255,255,.045);color:var(--tx);text-align:left;font:inherit;transition:border-color .18s,background .18s,transform .15s}
+.pg-tool:active{transform:scale(.99)}
+.pg-tool.active{background:rgba(157,184,255,.14);border-color:rgba(157,184,255,.58)}
+.pg-icon{width:37px;height:37px;display:grid;place-items:center;flex:none;border-radius:12px;background:rgba(255,255,255,.09);font-size:19px}
+.pg-tool b{display:block;font-size:14px;font-weight:500;margin:0 0 3px}
+.pg-tool small{display:block;font-size:12px;line-height:1.4;color:var(--dim)}
+.pg-tool .pg-state{margin-left:auto;color:var(--acc);font-size:11px;white-space:nowrap}
+.pg-normal{margin-top:8px;width:100%;border:1px solid var(--line);background:transparent;color:var(--dim);padding:9px 12px;border-radius:13px;font:inherit;font-size:13px}
+.pg-config{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.pg-config summary{cursor:pointer;font-size:13px;color:#cbd6ef}
+.pg-config p{font-size:11.5px;line-height:1.45;color:var(--dim);margin:8px 0}
+.pg-field{display:block;margin:9px 0}
+.pg-field span{display:block;color:var(--dim);font-size:11.5px;margin-bottom:5px}
+.pg-field input{width:100%;min-width:0;border:1px solid var(--line);border-radius:12px;padding:10px 11px;background:rgba(0,0,0,.2);font:inherit;font-size:13px;outline:none}
+.pg-actions{display:flex;gap:8px;margin-top:8px}
+.pg-actions button{flex:1;padding:10px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--tx);font:inherit;font-size:12.5px}
+.pg-actions button.primary{background:linear-gradient(160deg,#dfe7fa,#9db8ff);color:#0b1020;border:0;font-weight:500}
+.pg-note{min-height:17px;font-size:11.5px;color:var(--dim);margin-top:7px}
+.reasoning{display:block;margin:0 0 8px;color:#c8d4ed;font-size:12px}
+.reasoning summary{display:inline-flex;align-items:center;gap:6px;cursor:pointer;list-style:none;user-select:none}
+.reasoning summary::-webkit-details-marker{display:none}
+.reasoning summary::before{content:"✧";font-size:14px;color:var(--acc)}
+.reasoning[open] summary{margin-bottom:6px}
+.reasoning .reason-body{max-width:100%;padding:8px 10px;border-left:2px solid rgba(157,184,255,.55);border-radius:0 10px 10px 0;background:rgba(157,184,255,.07);color:#c4ccda;line-height:1.45;white-space:pre-wrap}
+.tr{display:block;margin:7px 0 2px;font-size:11.5px;color:var(--dim)}
+.tr summary{cursor:pointer;font-style:normal}
+.tr div{margin:3px 0 0 8px}
+@media(min-width:640px){#pg{left:auto;right:18px;width:min(440px,calc(100% - 36px));bottom:18px}}
+ .wx{width:100%;margin-top:10px;padding:17px;border-radius:26px;color:#fff;position:relative;overflow:hidden;background:var(--wxbg);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 30px rgba(0,0,0,.32);white-space:normal;border:1px solid rgba(255,255,255,.16)}
+.wx::after{content:"";position:absolute;inset:0;background:linear-gradient(145deg,rgba(255,255,255,.19),transparent 42%,rgba(0,0,0,.08));pointer-events:none}
+.wx-clear{--wxbg:linear-gradient(145deg,#2669ad,#5da9df 58%,#8bc9e9)}.wx-part{--wxbg:linear-gradient(145deg,#315e92,#648fb9 58%,#8db6d2)}.wx-cloud{--wxbg:linear-gradient(145deg,#3b475b,#66758b 60%,#8797a8)}.wx-fog{--wxbg:linear-gradient(145deg,#52616b,#7c8991 60%,#9ba6aa)}.wx-rain{--wxbg:linear-gradient(145deg,#1d3046,#3d5877 60%,#56738d)}.wx-snow{--wxbg:linear-gradient(145deg,#4c6b8c,#7999b7 60%,#a9c5dc)}.wx-storm{--wxbg:linear-gradient(145deg,#282337,#453b61 60%,#665c80)}.wx-night{--wxbg:linear-gradient(145deg,#0b1730,#1d3157 60%,#354e79)}
+.wx-top{display:flex;justify-content:space-between;align-items:center;gap:12px;position:relative;z-index:1;min-height:112px}
+.wx-place{font-size:15px;font-weight:500;opacity:.96;overflow-wrap:anywhere}
+.wx-date{font-size:12px;opacity:.76;margin-top:3px;text-transform:capitalize}
+.wx-temp{font-size:clamp(54px,13vw,68px);font-weight:300;line-height:1;letter-spacing:-2px;margin:9px 0 3px;font-variant-numeric:tabular-nums}
+.wx-cond{font-size:15px;font-weight:500;text-transform:capitalize}
+.wx-feel{font-size:12px;opacity:.78;margin-top:3px}
+.wx-range{font-size:12px;opacity:.85;margin-top:5px}
+.wx-ico{flex:none;filter:drop-shadow(0 5px 12px rgba(0,0,0,.16))}.wx-ico svg{width:100px;height:100px}
+.wx-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:14px 0 10px;position:relative;z-index:1}
+.wx-meta span{min-width:0;padding:8px 5px;border-radius:14px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.11);font-size:11.5px;text-align:center;line-height:1.35;overflow-wrap:anywhere}
+.wx-chart-title{font-size:11.5px;opacity:.8;margin:8px 2px 3px;position:relative;z-index:1}
+.wx-spark{width:100%;height:auto;display:block;position:relative;z-index:1;background:rgba(255,255,255,.075);border-radius:16px;padding:5px 3px}
+.wx-days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:12px;position:relative;z-index:1}
+.wx-day{min-width:0;padding:8px 3px 9px;border-radius:16px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.105);color:inherit;text-align:center;font:inherit;cursor:pointer;transition:background .18s,transform .18s,border-color .18s}
+.wx-day:active{transform:scale(.97)}.wx-day.sel{background:rgba(255,255,255,.25);border-color:rgba(255,255,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.wx-day-name{font-size:11px;text-transform:capitalize;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wx-day-date{font-size:10px;opacity:.68;margin-top:1px}
+.wx-day svg{width:34px;height:34px;display:block;margin:2px auto}
+.wx-day b{display:block;font-weight:500;font-size:14px;font-variant-numeric:tabular-nums}.wx-day i{font-style:normal;opacity:.72;font-size:11px}
+.wx-day:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(max-width:360px){.wx{padding:13px}.wx-ico svg{width:82px;height:82px}.wx-meta{gap:5px}.wx-meta span{font-size:10.5px;padding:7px 3px}.wx-day{padding-left:1px;padding-right:1px}}
+.wi .spin{transform-origin:32px 32px;animation:wspin 24s linear infinite}
+.wi .drift{animation:wdrift 7s ease-in-out infinite alternate}
+.wi .drop{animation:wfall 1.1s linear infinite}
+.wi .drop:nth-of-type(2){animation-delay:.35s}
+.wi .drop:nth-of-type(3){animation-delay:.7s}
+.wi .flash{animation:wflash 2.6s steps(1) infinite}
+@keyframes wspin{to{transform:rotate(360deg)}}
+@keyframes wdrift{to{transform:translateX(4px)}}
+@keyframes wfall{0%{transform:translateY(-6px);opacity:0}30%{opacity:1}100%{transform:translateY(12px);opacity:0}}
+@keyframes wflash{0%,60%,100%{opacity:.3}65%,80%{opacity:1}}
+.lite .wi *{animation:none!important}
+.paused *,.paused *::before,.paused *::after{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<header class="glass">
+  <button class="ib" id="menu" aria-label="Чаты"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <div><h1>Ртуть</h1><div id="st">Готова · без загрузки</div></div>
+  <div class="sp"></div>
+  <button class="ib" id="gear" aria-label="Настройки"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h10M18 8h2M4 16h2M10 16h10"/><circle cx="16" cy="8" r="2"/><circle cx="8" cy="16" r="2"/></svg></button>
+</header>
+<div class="stage"><div class="ow" id="ow"><div class="orb"></div></div></div>
+
+<div id="chat">
+  
+</div>
+
+<div id="cap"></div>
+<div id="pend"></div>
+<form id="f" class="glass">
+  <button class="rb" id="cam" type="button" aria-label="Прикрепить фото"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5l-8.6 8.6a5 5 0 0 1-7-7l9-9a3.3 3.3 0 0 1 4.7 4.7l-9 9a1.7 1.7 0 0 1-2.4-2.4L15 7.5"/></svg></button>
+  <input id="file" type="file" accept="image/*" hidden>
+  <input id="fileCam" type="file" accept="image/*" capture="environment" hidden>
+  <input id="fileDoc" type="file" accept=".txt,.md,.html,.css,.js,.mjs,.ts,.json,.py,.java,.c,.cpp,.h,.cs,.go,.rs,.php,.sql,.sh,.xml,.yml,.yaml,.toml,.ini,.log,text/plain,application/json,text/html,text/css,application/javascript" hidden>
+  <textarea id="in" rows="1" placeholder="Напишите или нажмите микрофон"></textarea>
+  <button class="rb" id="mic" type="button" aria-label="Голосовой разговор"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+  <button class="rb" id="go" type="submit" aria-label="Отправить"><svg class="i-send" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg><svg class="i-stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor" stroke="none"/></svg></button>
+</form>
+
+<div id="am">
+  <button type="button" id="pickCam">📷 Снять на камеру</button>
+  <button type="button" id="pickGal">🖼 Выбрать из галереи</button>
+  <button type="button" id="pickDoc">📄 Прикрепить текстовый файл</button>
+  <button type="button" id="pickPlugins" class="plugin-entry">✧ Плагины</button>
+</div>
+<div id="scrim"></div>
+<section class="panel glass" id="pg" aria-label="Плагины">
+  <div class="ptitle">Плагины</div>
+  <p class="pg-intro">Выберите режим для следующего запроса. Активный режим сохраняется, пока вы не переключите его.</p>
+  <div class="pg-list">
+    <button class="pg-tool" type="button" data-plugin="deep">
+      <span class="pg-icon">⌕</span><span><b>Глубокий поиск</b><small>Собирает материалы из нескольких источников; с AI-сервером сопоставляет факты и оформляет выводы со ссылками.</small></span><span class="pg-state"></span>
+    </button>
+    <button class="pg-tool" type="button" data-plugin="code">
+      <span class="pg-icon">{ }</span><span><b>Код</b><small>С подключённой моделью проектирует структуру, создаёт файлы и помогает дорабатывать переданный код.</small></span><span class="pg-state"></span>
+    </button>
+    <button class="pg-tool" type="button" data-plugin="reason">
+      <span class="pg-icon">✧</span><span><b>Рассуждение</b><small>Уделяет больше внимания логике и проверке. Под ответом можно открыть короткое объяснение подхода.</small></span><span class="pg-state"></span>
+    </button>
+  </div>
+  <button type="button" class="pg-normal" id="pluginOff">Обычный режим</button>
+  <details class="pg-config">
+    <summary>Подключение AI-сервера</summary>
+    <p>Для самостоятельной генерации кода и полноценного AI-анализа нужен совместимый сервер Chat Completions. Укажите адрес своего сервера и модель. Секретный ключ храните на сервере, а не в этом HTML. При запросах история диалога отправляется на указанный адрес.</p>
+    <label class="pg-field"><span>Адрес API (Chat Completions)</span><input id="aiEndpoint" type="text" inputmode="url" autocomplete="url" placeholder="https://ваш-сервер/v1/chat/completions"></label>
+    <label class="pg-field"><span>Название модели</span><input id="aiModel" type="text" autocomplete="off" placeholder="Название модели на вашем сервере"></label>
+    <div class="pg-actions"><button type="button" class="primary" id="saveAI">Сохранить</button><button type="button" id="testAI">Проверить связь</button></div>
+    <div id="aiNote" class="pg-note" aria-live="polite"></div>
+  </details>
+  <details class="pg-config">
+    <summary>Офлайн-код через llama.cpp</summary>
+    <p>Ртуть может работать с <b>llama.cpp</b> напрямую, без Ollama. Нужны собранный llama-server и GGUF-файл модели для программирования. Сам HTML не содержит большую языковую модель, поэтому без GGUF-файла полноценная генерация произвольного кода невозможна.</p>
+    <p><b>Пример запуска сервера в Termux после сборки llama.cpp и загрузки модели:</b></p>
+    <div class="code"><div class="ch"><span>Termux</span><button type="button" id="copyLlamaCmd">Копировать</button></div><pre>./build/bin/llama-server -m ~/model.gguf --host 127.0.0.1 --port 8080 -c 4096</pre></div>
+    <p>Когда сервер запущен, нажмите кнопку ниже. Ртуть подставит адрес локального Chat Completions API и имя модели. Затем сохраните настройки и проверьте соединение.</p>
+    <div class="pg-actions"><button type="button" class="primary" id="useLlamaCpp">Подключить llama.cpp</button></div>
+    <p>Для локального соединения используйте адрес 127.0.0.1. Если браузер блокирует запрос из-за CORS, откройте страницу через локальный HTTP-сервер и настройте разрешённый origin в llama-server. Важно: для анализа фотографий нужна именно мультимодальная vision-модель; в llama.cpp для многих моделей дополнительно указывается файл mmproj через параметр --mmproj. Обычная текстовая GGUF-модель сможет отвечать на текст, но не увидит содержимое фото. Модель и mmproj нужно скачать один раз; после этого их можно запускать без интернета.</p>
+  </details>
+</section>
+
+<aside class="panel glass" id="dr"><div class="ptitle">Чаты</div><button id="newc" type="button">＋ Новый чат</button><div id="cl"></div></aside>
+<section class="panel glass" id="sh"><div class="ptitle">Настройки</div><div id="pl"></div>
+  <div style="padding-top:10px"><b style="font-weight:500">Память</b><small style="color:var(--dim);display:block;font-size:12.5px">Один факт на строку. Можно и голосом: «запомни, что …»</small><textarea id="kb"></textarea></div>
+  <div class="row"><span><b>История чатов</b><small>Скачайте файл, чтобы не потерять, и загрузите там, где нужно</small></span><button class="ib" id="exp" type="button" aria-label="Скачать историю">⬇</button><button class="ib" id="imp" type="button" aria-label="Загрузить историю">⬆</button><input type="file" id="impf" accept=".json,application/json" hidden></div>
+</section>
+
+<script type="module">
+const $ = id => document.getElementById(id);
+const chat = $("chat"), input = $("in"), go = $("go"), mic = $("mic"), ow = $("ow"), cap = $("cap");
+const TTS = window.speechSynthesis, SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const LS = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const R = a => a[Math.floor(Math.random() * a.length)];
+let busy = false, abort = false, voice = false, speaking = false, rec = null, last = null, chats = LS("chats", []), cur = null, kb = LS("kb", []);
+const S = Object.assign({ think: true, human: true, search: true, memory: true, humor: false, teacher: false, speak: false, math: true, study: true, code: true, write: true, web: true, lite: (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 3 }, LS("s", {}));
+let pluginMode = LS("pluginMode", "");
+let aiConfig = Object.assign({ endpoint: "", model: "" }, LS("aiConfig", {}));
+const status = t => $("st").textContent = t;
+const state = s => ow.className = "ow " + (s || "");
+
+const PL = [
+  ["think", "Мышление", "Пробует несколько формулировок поиска и выбирает лучший ответ."],
+  ["human", "Человечность", "Тёплый живой тон, участие, уточняющие вопросы."],
+  ["search", "Поиск в интернете", "Ищет факты в Википедии."],
+  ["memory", "Память", "Помнит имя и то, о чём вы просили запомнить."],
+  ["math", "Математика", "Решает примеры, дроби, проценты и уравнения."],
+  ["study", "Учёба", "Решение по шагам, тренажёр задач и мини-уроки."],
+  ["code", "Код и файлы", "Собирает код, сайты и файлы для скачивания или копирования."],
+  ["write", "Тексты и промпты", "Пишет письма, посты, поздравления и промпты для нейросетей."],
+  ["lite", "Лёгкие эффекты", "Меньше анимаций и размытия: плавнее на слабых телефонах."],
+  ["web", "Умный поиск", "Погода, курсы валют, значения слов, Stack Overflow, ссылки на сайты."],
+  ["humor", "Юмор", "Лёгкие шутки к месту."],
+  ["teacher", "Учитель", "Объясняет по шагам, простыми словами."],
+  ["speak", "Озвучка", "Читает ответы вслух, даже в текстовом чате."]
+];
+PL.forEach(p => {
+  const l = document.createElement("label"); l.className = "row";
+  l.innerHTML = "<span><b></b><small></small></span><input type=checkbox>";
+  l.querySelector("b").textContent = p[1]; l.querySelector("small").textContent = p[2];
+  const c = l.querySelector("input"); c.checked = S[p[0]];
+  c.onchange = () => { S[p[0]] = c.checked; put("s", S); if (p[0] === "lite") document.body.classList.toggle("lite", c.checked); };
+  $("pl").appendChild(l);
+});
+const saveKb = () => { put("kb", kb); $("kb").value = kb.join("\n"); };
+$("kb").value = kb.join("\n"); $("kb").oninput = e => { kb = e.target.value.split("\n").map(x => x.trim()).filter(Boolean); put("kb", kb); };
+
+/* ---------- чаты ---------- */
+function mk(){ const c = { id: Date.now(), title: "Новый чат", m: [] }; chats.unshift(c); cur = c; put("chats", chats); return c; }
+function bubble(cls, text = "", src = "", ex = null){
+  const d = document.createElement("div"); d.className = "m " + cls; d.textContent = text;
+  if (src) { const s = document.createElement("span"); s.className = "src"; s.textContent = src; d.appendChild(s); }
+  if (ex) addExtras(d, ex);
+  chat.appendChild(d); if (!chat.classList.contains("noanim")) chat.scrollTop = chat.scrollHeight; return d;
+}
+function render(){
+  restoreCtx(cur);
+  chat.classList.add("noanim"); requestAnimationFrame(() => requestAnimationFrame(() => { chat.classList.remove("noanim"); chat.scrollTop = chat.scrollHeight; }));
+  chat.querySelectorAll(".m").forEach(n => n.remove());
+  if (!cur.m.length) bubble("a", "Привет! Я Ртуть. Можно задавать вопросы, решать задачи, писать тексты и разбирать код. Спрашивайте, считайте, просите написать текст или собрать код. Можно голосом: нажмите микрофон.", "", { chips: WELCOME });
+  cur.m.forEach(x => bubble(x.role === "user" ? "u" : "a", x.display || x.content, x.src, x));
+  const l = $("cl"); l.innerHTML = "";
+  chats.forEach(c => {
+    const d = document.createElement("div"); d.className = "ci" + (c === cur ? " on" : "");
+    d.innerHTML = "<span></span><button aria-label='Удалить чат'>×</button>";
+    d.firstChild.textContent = c.title;
+    d.firstChild.onclick = () => { if (busy) return; cur = c; render(); panel("dr", false); };
+    d.lastChild.onclick = () => { if (busy) return; chats = chats.filter(x => x !== c); if (!chats.length) mk(); if (c === cur) cur = chats[0]; put("chats", chats); render(); };
+    l.appendChild(d);
+  });
+}
+function panel(id, on){
+  const panels = ["dr", "sh", "pg"];
+  if (on) panels.forEach(x => { if (x !== id) $(x).classList.remove("on"); });
+  if ($(id)) $(id).classList.toggle("on", on);
+  $("scrim").classList.toggle("on", on);
+  if (!on) panels.forEach(x => $(x).classList.remove("on"));
+}
+function pluginName(mode){ return ({deep:"Глубокий поиск",code:"Код",reason:"Рассуждение"})[mode] || "Обычный режим"; }
+function updatePluginUI(){
+  document.querySelectorAll("[data-plugin]").forEach(b => {
+    const active = b.dataset.plugin === pluginMode;
+    b.classList.toggle("active", active);
+    const state = b.querySelector(".pg-state"); if (state) state.textContent = active ? "Активен ✓" : "";
+  });
+  const sub = $("st");
+  if (sub && !busy) sub.textContent = pluginMode ? "Готова · " + pluginName(pluginMode) : "Готова · без загрузки";
+  input.placeholder = pluginMode === "code" ? "Опишите программу или что нужно исправить…" : pluginMode === "deep" ? "Что подробно исследовать?" : pluginMode === "reason" ? "Опишите задачу для вдумчивого разбора…" : "Напишите или нажмите микрофон";
+  const line = $("aiEndpoint"); if (line && line.value !== aiConfig.endpoint) line.value = aiConfig.endpoint;
+  const model = $("aiModel"); if (model && model.value !== aiConfig.model) model.value = aiConfig.model;
+}
+function setPlugin(mode){
+  pluginMode = mode; put("pluginMode", mode); updatePluginUI();
+  $("am").classList.remove("on"); panel("pg", false);
+  cap.textContent = mode ? "Включён режим «" + pluginName(mode) + "»." : "Обычный режим включён.";
+  setTimeout(() => { if (cap.textContent.includes("режим")) cap.textContent = ""; }, 2600);
+}
+function saveAIConfig(){
+  const endpoint = $("aiEndpoint").value.trim(), model = $("aiModel").value.trim();
+  if (endpoint) {
+    try {
+      const u = new URL(endpoint, location.href);
+      const localHost = ["localhost", "127.0.0.1", "[::1]"].includes(u.hostname);
+      if ((u.protocol !== "https:" && !(u.protocol === "http:" && localHost)) || u.username || u.password) throw new Error("url");
+    } catch { $("aiNote").textContent = "Используйте HTTPS; HTTP разрешён только для localhost. Укажите путь Chat Completions."; return false; }
+    if (!model) { $("aiNote").textContent = "Укажите название модели, которую поддерживает сервер."; return false; }
+  }
+  aiConfig = { endpoint, model }; put("aiConfig", aiConfig);
+  $("aiNote").textContent = endpoint ? "Настройки сохранены. Ключ API должен обрабатываться на сервере." : "Адрес удалён. Продолжу работать во встроенном режиме.";
+  return true;
+}
+$("menu").onclick = () => panel("dr", true);
+$("gear").onclick = () => panel("sh", true);
+$("scrim").onclick = () => panel("dr", false);
+$("pickPlugins").onclick = () => { $("am").classList.remove("on"); updatePluginUI(); panel("pg", true); };
+document.querySelectorAll("[data-plugin]").forEach(b => b.onclick = () => setPlugin(b.dataset.plugin));
+$("pluginOff").onclick = () => setPlugin("");
+$("saveAI").onclick = () => saveAIConfig();
+$("useLlamaCpp").onclick = () => {
+  $("aiEndpoint").value = "http://127.0.0.1:8080/v1/chat/completions";
+  $("aiModel").value = "local-model";
+  if (saveAIConfig()) $("aiNote").textContent = "Адрес llama.cpp указан. Убедитесь, что llama-server запущен и модель GGUF загружена.";
+};
+$("copyLlamaCmd").onclick = async () => {
+  const command = "./build/bin/llama-server -m ~/model.gguf --host 127.0.0.1 --port 8080 -c 4096";
+  try { await navigator.clipboard.writeText(command); $("copyLlamaCmd").textContent = "Скопировано ✓"; }
+  catch { $("copyLlamaCmd").textContent = "Команда указана выше"; }
+  setTimeout(() => $("copyLlamaCmd").textContent = "Копировать", 1800);
+};
+$("testAI").onclick = async () => {
+  if (!saveAIConfig() || !aiConfig.endpoint) { if (!aiConfig.endpoint) $("aiNote").textContent = "Сначала укажите адрес AI-сервера и модель."; return; }
+  $("testAI").disabled = true; $("aiNote").textContent = "Проверяю подключение…";
+  try { const x = await callAI("Отвечай кратко и по-русски.", "Ответь одной фразой: соединение работает.", {history:false, maxTokens:60}); $("aiNote").textContent = "Связь есть: " + x.slice(0,120); }
+  catch(e) { $("aiNote").textContent = "Не удалось подключиться: " + (e.message || "ошибка сети"); }
+  finally { $("testAI").disabled = false; }
+};
+$("newc").onclick = () => { if (busy) return; mk(); render(); panel("dr", false); };
+
+/* ---------- математика и учёба ---------- */
+let lastNum = null, ctxTopics = [], TR = [], ctxCity = null, ctxCur = false, lastMode = null, quiz = null, level = 1, score = 0, streak = 0, introShown = false;
+const tr = s => { TR.push(s); };
+const gcd = (a, b) => { a = a < 0n ? -a : a; b = b < 0n ? -b : b; while (b) [a, b] = [b, a % b]; return a; };
+const Q = (n, d = 1n) => { if (d < 0n) { n = -n; d = -d; } const g = gcd(n, d) || 1n; return { n: n / g, d: d / g }; };
+const Qi = n => Q(BigInt(n));
+const isF = a => a.f !== undefined;
+const fl = a => isF(a) ? a.f : Number(a.n) / Number(a.d);
+function bin(o, a, b){
+  if (isF(a) || isF(b) || (o === "^" && b.d !== 1n)) {
+    const x = fl(a), y = fl(b);
+    if (o === "/" && !y) throw Error("Деление на ноль");
+    return { f: o === "+" ? x + y : o === "-" ? x - y : o === "*" ? x * y : o === "/" ? x / y : Math.pow(x, y) };
+  }
+  if (o === "+") return Q(a.n * b.d + b.n * a.d, a.d * b.d);
+  if (o === "-") return Q(a.n * b.d - b.n * a.d, a.d * b.d);
+  if (o === "*") return Q(a.n * b.n, a.d * b.d);
+  if (o === "/") { if (b.n === 0n) throw Error("Деление на ноль"); return Q(a.n * b.d, a.d * b.n); }
+  const e = Number(b.n); if (Math.abs(e) > 200) throw Error("big");
+  const E = BigInt(Math.abs(e)), r = Q(a.n ** E, a.d ** E);
+  return e >= 0 ? r : bin("/", Qi(1), r);
+}
+const isq = n => { if (n < 0n) return null; const r = BigInt(Math.round(Math.sqrt(Number(n)))); return r * r === n ? r : null; };
+function sqrtQ(v){ if (isF(v)) return { f: Math.sqrt(v.f) }; if (v.n < 0n) throw Error("sqrt"); const a = isq(v.n), b = isq(v.d); return a !== null && b !== null ? Q(a, b) : { f: Math.sqrt(fl(v)) }; }
+const qn = s => { const [a, b = ""] = s.replace(",", ".").split("."); return Q(BigInt(a + b), 10n ** BigInt(b.length)); };
+const eqv = (a, b) => isF(a) || isF(b) ? Math.abs(fl(a) - fl(b)) < 0.01 : a.n === b.n && a.d === b.d;
+
+function evalExpr(src, xv){
+  const s = src; let i = 0;
+  const atom = () => {
+    if (s[i] === "(") { i++; const v = add(); if (s[i] !== ")") throw Error("скобки"); i++; return v; }
+    if (s.startsWith("sqrt(", i)) { i += 5; const v = add(); if (s[i] !== ")") throw Error("скобки"); i++; return sqrtQ(v); }
+    if (s[i] === "x") { i++; if (!xv) throw Error("x"); return xv; }
+    const m = s.slice(i).match(/^\d+(?:\.\d+)?/); if (!m) throw Error("syntax");
+    i += m[0].length; return qn(m[0]);
+  };
+  const un = () => { if (s[i] === "-") { i++; return bin("-", Qi(0), un()); } if (s[i] === "+") { i++; return un(); } return pw(); };
+  const pw = () => { const b = atom(); if (s[i] === "^") { i++; return bin("^", b, un()); } return b; };
+  const mul = () => { let a = un(); while (s[i] === "*" || s[i] === "/") { const o = s[i++]; a = bin(o, a, un()); } return a; };
+  const add = () => { let a = mul(); while (s[i] === "+" || s[i] === "-") { const o = s[i++]; a = bin(o, a, mul()); } return a; };
+  const r = add(); if (i !== s.length) throw Error("syntax"); return r;
+}
+function mnorm(s){
+  return s.toLowerCase().replace(/[−–—]/g, "-").replace(/[×∙·]/g, "*").replace(/÷/g, "/").replace(/²/g, "^2").replace(/³/g, "^3")
+    .replace(/корень (?:квадратный )?из\s*(\d+(?:[.,]\d+)?)/g, "sqrt($1)").replace(/в квадрате/g, "^2").replace(/в кубе/g, "^3").replace(/в степени/g, "^")
+    .replace(/умножить на|умножь на|помножить на/g, "*").replace(/разделить на|поделить на|делить на/g, "/").replace(/плюс/g, "+").replace(/минус/g, "-").replace(/икс/g, "x")
+    .replace(/решается так|решается|решение|сколько будет|сколько получится|сколько|посчита[\wа-яё]*|вычисл[\wа-яё]*|реш[\wа-яё]*|уравнение|пример|найд[\wа-яё]*|значение выражения|выражение|чему равно|равно|ответ|\?/g, " ")
+    .replace(/(\d)\s*[xх]\s*(?=[\d(])/g, "$1*").replace(/х/g, "x").replace(/(\d),(\d)/g, "$1.$2").replace(/(\d)\s*:\s*(?=\d)/g, "$1/").replace(/:/g, "")
+    .replace(/(\d+(?:\.\d+)?)\s*%/g, "($1/100)").replace(/\s+/g, "")
+    .replace(/(\d|\))(?=x|\(|sqrt)/g, "$1*").replace(/x(?=\d|\(|x|sqrt)/g, "x*").replace(/\)(?=\d)/g, ")*");
+}
+const valid = s => /^[\d.+\-*\/^()x=]+$/.test(s.replace(/sqrt/g, ""));
+
+const dec = v => String(+v.toFixed(6)).replace(".", ",");
+function fmt(q){
+  if (isF(q)) return "≈ " + dec(q.f);
+  if (q.d === 1n) return q.n.toString().replace("-", "−");
+  let d = q.d; while (d % 2n === 0n) d /= 2n; while (d % 5n === 0n) d /= 5n;
+  const a = q.n < 0n ? -q.n : q.n, sg = q.n < 0n ? "−" : "";
+  const fr = a > q.d ? sg + (a / q.d) + " " + (a % q.d) + "/" + q.d : sg + a + "/" + q.d;
+  return fr + (d === 1n ? " (= " : " (≈ ") + dec(Number(q.n) / Number(q.d)) + ")";
+}
+const fd = q => { if (isF(q) || q.d === 1n) return fmt(q); let d = q.d; while (d % 2n === 0n) d /= 2n; while (d % 5n === 0n) d /= 5n; return d === 1n ? dec(Number(q.n) / Number(q.d)) : fmt(q); };
+const lcm = (a, b) => a / gcd(a, b) * b;
+function fracSteps(a, b, o, c, d){
+  a = BigInt(a); b = BigInt(b); c = BigInt(c); d = BigInt(d);
+  if (o === "+" || o === "-") {
+    const L = lcm(b, d), n1 = a * L / b, n2 = c * L / d, N = o === "+" ? n1 + n2 : n1 - n2;
+    return "1) Общий знаменатель " + L + ": " + a + "/" + b + " = " + n1 + "/" + L + ", " + c + "/" + d + " = " + n2 + "/" + L + ".\n2) " + (o === "+" ? "Складываем" : "Вычитаем") + " числители: " + n1 + (o === "+" ? " + " : " − ") + n2 + " = " + N + ".\n3) Получаем " + N + "/" + L + ", сокращаем и выходит " + fmt(Q(N, L)) + ".";
+  }
+  if (o === "*") return "1) Перемножаем числители и знаменатели: (" + a + "·" + c + ")/(" + b + "·" + d + ") = " + (a * c) + "/" + (b * d) + ".\n2) Сокращаем: " + fmt(Q(a * c, b * d)) + ".";
+  return "1) Деление дробей — это умножение на перевёрнутую: " + a + "/" + b + " × " + d + "/" + c + ".\n2) Получаем " + (a * d) + "/" + (b * c) + ", сокращаем: " + fmt(Q(a * d, b * c)) + ".";
+}
+
+function percent(low){
+  const nums = [...low.matchAll(/(\d+(?:[.,]\d+)?)(\s*(?:%|процент[\wа-яё]*))?/g)].map(m => ({ v: qn(m[1]), p: !!m[2] }));
+  const P = nums.find(x => x.p), O = nums.filter(x => !x.p), h = Qi(100), st = S.study;
+  if (/сколько процентов|какой процент|какую часть в процентах/.test(low) && !/на сколько процентов/.test(low) && O.length >= 2) {
+    const r = bin("*", bin("/", O[0].v, O[1].v), h);
+    return fmt(O[0].v) + " — это " + fmt(r) + "% от " + fmt(O[1].v) + "." + (st ? "\n\nКак считаем: делим " + fmt(O[0].v) + " на " + fmt(O[1].v) + " и умножаем на 100." : "");
+  }
+  if (!P) return null;
+  const p = P.v, pc = bin("/", p, h), b = O[0]?.v; if (!b) return null;
+  let r, how;
+  if (/какого числа|найд[\wа-яё]* число|какое число/.test(low)) { r = bin("/", bin("*", b, h), p); how = "Если " + fmt(p) + "% — это " + fmt(b) + ", то 1% — это " + fmt(b) + " / " + fmt(p) + ", а всё число — это ×100."; }
+  else if (/скидк|уценк|сниж|уменьш|вычти|минус|дешевл/.test(low)) { const x = bin("*", b, pc); r = bin("-", b, x); how = "Скидка: " + fmt(b) + " × " + fd(pc) + " = " + fmt(x) + ". Остаётся " + fmt(b) + " − " + fmt(x) + " = " + fmt(r) + "."; }
+  else if (/наценк|увелич|прибав|надбавк|повыс|налог|ндс|плюс|дороже/.test(low)) { const x = bin("*", b, pc); r = bin("+", b, x); how = "Прибавка: " + fmt(b) + " × " + fd(pc) + " = " + fmt(x) + ". Итого " + fmt(b) + " + " + fmt(x) + " = " + fmt(r) + "."; }
+  else if (/(^|\s)от\s/.test(low)) { r = bin("*", b, pc); how = fmt(p) + "% = " + fmt(p) + "/100 = " + fd(pc) + ". Умножаем: " + fmt(b) + " × " + fd(pc) + " = " + fmt(r) + "."; }
+  else return null;
+  lastNum = r;
+  return (S.human ? R(["Получается ", "Выходит ", "Ответ: "]) : "") + fmt(r) + "." + (st ? "\n\nКак считаем: " + how : "");
+}
+function fracOps(low){
+  const fr = [...low.matchAll(/(\d+)\s*\/\s*(\d+)/g)].map(m => [BigInt(m[1]), BigInt(m[2])]);
+  if (/сократ/.test(low) && fr[0]) { const [n, d] = fr[0], g = gcd(n, d); if (d === 0n) return null; return g === 1n ? n + "/" + d + " уже несократима." : n + "/" + d + " = " + (n / g) + "/" + (d / g) + ". Разделили числитель и знаменатель на " + g + "."; }
+  if (/сравн|что больше|какая.*больше/.test(low) && fr.length >= 2) {
+    const [[a, b], [c, d]] = fr, x = a * d, y = c * b, s = x > y ? ">" : x < y ? "<" : "=";
+    return a + "/" + b + " " + s + " " + c + "/" + d + (x === y ? ": дроби равны." : x > y ? ": первая дробь больше." : ": вторая дробь больше.") + (S.study ? "\n\nКак сравниваем: умножаем крест-накрест: " + a + "·" + d + " = " + x + " и " + c + "·" + b + " = " + y + "." : "");
+  }
+  if (/общ[\wа-яё]* знаменател/.test(low) && fr.length >= 2) { const [[a, b], [c, d]] = fr, L = lcm(b, d); return "Общий знаменатель " + L + ": " + a + "/" + b + " = " + (a * L / b) + "/" + L + " и " + c + "/" + d + " = " + (c * L / d) + "/" + L + "."; }
+  if (/десятичн/.test(low) && fr[0]) return fr[0][0] + "/" + fr[0][1] + " = " + dec(Number(fr[0][0]) / Number(fr[0][1])) + ".";
+  const D = low.match(/(\d+[.,]\d+)/);
+  if (/в (обыкновенн[\wа-яё]* )?дроб/.test(low) && D) { const q = qn(D[1]); return D[1] + " = " + q.n + "/" + q.d + "."; }
+  return null;
+}
+function solveEq(low){
+  const s = mnorm(low); if (!/x/.test(s) || !s.includes("=") || !valid(s)) return null;
+  const pm = s.match(/^([\dx.]+)\/([\dx.]+)=([\dx.]+)\/([\dx.]+)$/);
+  if (pm && (s.match(/x/g) || []).length === 1) {
+    const v = pm.slice(1).map(z => z === "x" ? null : qn(z)), [a, b, c, d] = v;
+    const x = a === null ? bin("/", bin("*", b, c), d) : b === null ? bin("/", bin("*", a, d), c) : c === null ? bin("/", bin("*", a, d), b) : bin("/", bin("*", b, c), a);
+    return (S.human ? "Решается так: " : "") + "x = " + fmt(x) + "." + (S.study ? "\n\nПропорция a/b = c/d: перемножаем крест-накрест, a·d = b·c, и находим x." : "");
+  }
+  const [L, Rt, ...rest] = s.split("="); if (rest.length || !L || !Rt) return null;
+  const f = v => bin("-", evalExpr(L, v), evalExpr(Rt, v));
+  const f0 = f(Qi(0)), f1 = f(Qi(1)), f2 = f(Qi(2)), fm = f(Qi(-1));
+  if ([f0, f1, f2, fm].some(isF)) return null;
+  const a2 = bin("-", bin("+", f1, fm), bin("*", Qi(2), f0)), st = S.study, lead = S.human ? R(["Получается ", "Выходит "]) : "";
+  if (a2.n === 0n) {
+    const a = bin("-", f1, f0), b = f0;
+    if (a.n === 0n) return b.n === 0n ? "Подходит любое x, это тождество." : "Решений нет: получается неверное равенство.";
+    const x = bin("/", bin("-", Qi(0), b), a);
+    const rhs = bin("-", Qi(0), b);
+    const checkL = evalExpr(L, x), checkR = evalExpr(Rt, x);
+    const steps = "\n\nРазбор по шагам:\n1) Переносим всё в левую часть и приводим подобные: " + fmt(a) + "·x + (" + fmt(b) + ") = 0.\n2) Переносим свободное число вправо: " + fmt(a) + "·x = " + fmt(rhs) + ".\n3) Делим обе части на " + fmt(a) + ": x = " + fmt(x) + ".\n4) Проверка: левая часть = " + fmt(checkL) + ", правая часть = " + fmt(checkR) + ". Равенство выполняется.";
+    return lead + "x = " + fmt(x) + "." + (st ? steps : "");
+  }
+  const A = bin("/", a2, Qi(2)), B = bin("/", bin("-", f1, fm), Qi(2)), C = f0;
+  if (!eqv(bin("+", bin("+", bin("*", A, Qi(4)), bin("*", B, Qi(2))), C), f2)) return null;
+  const Dd = bin("-", bin("*", B, B), bin("*", Qi(4), bin("*", A, C)));
+  const dTxt = st ? "\n\nКак решаем: a = " + fmt(A) + ", b = " + fmt(B) + ", c = " + fmt(C) + ". Дискриминант D = b² − 4ac = " + fmt(Dd) + ". Корни x = (−b ± √D) / 2a." : "";
+  if (!isF(Dd) && Dd.n < 0n) return "Действительных корней нет: дискриминант D = " + fmt(Dd) + " меньше нуля." + dTxt;
+  const sq = sqrtQ(Dd), tw = bin("*", Qi(2), A), nb = bin("-", Qi(0), B);
+  const x1 = bin("/", bin("+", nb, sq), tw), x2 = bin("/", bin("-", nb, sq), tw);
+  return Dd.n === 0n ? lead + "x = " + fmt(x1) + "." + dTxt : lead + "x₁ = " + fmt(x1) + ", x₂ = " + fmt(x2) + "." + dTxt;
+}
+const pretty = s => /^\d+\/\d+([+\-*]\d+\/\d+)?$/.test(s) ? s.replace(/([+\-*])/g, " $1 ").replace(/\*/g, "×") : s.replace(/\*/g, " × ").replace(/\//g, " ÷ ").replace(/(?<=[\d)])([+\-])/g, " $1 ").replace(/sqrt\(([^)]*)\)/g, "√$1");
+function extra(low){
+  const nm = [...low.matchAll(/\d+(?:[.,]\d+)?/g)].map(x => qn(x[0])), ints = nm.every(v => v.d === 1n) ? nm.map(v => v.n) : null, st = S.study;
+  if (/среднее/.test(low) && nm.length >= 2) { const sum = nm.reduce((a, b) => bin("+", a, b)), r = bin("/", sum, Qi(nm.length)); return "Среднее арифметическое: " + fd(r) + "." + (st ? "\n\nСкладываем все числа (" + fmt(sum) + ") и делим на их количество (" + nm.length + ")." : ""); }
+  if (/остаток/.test(low) && ints && ints.length >= 2 && ints[1] !== 0n) return "Остаток от деления " + ints[0] + " на " + ints[1] + ": " + (ints[0] % ints[1]) + ".";
+  if (/(^|\s)нод(\s|$)|наибольш[\wа-яё]* общ[\wа-яё]* делител/.test(low) && ints && ints.length >= 2) return "НОД = " + ints.reduce((a, b) => gcd(a, b)) + ".";
+  if (/(^|\s)нок(\s|$)|наименьш[\wа-яё]* общ[\wа-яё]* кратн/.test(low) && ints && ints.length >= 2) return "НОК = " + ints.reduce((a, b) => lcm(a, b)) + ".";
+  if (/прост/.test(low) && /(ли|является)/.test(low) && ints && ints.length === 1 && ints[0] < 10n ** 12n) { const n = Number(ints[0]); let p = n > 1, dv = 0; for (let i = 2; i * i <= n && p; i++) if (n % i === 0) { p = false; dv = i; } return n + (p ? " — простое число: делится только на 1 и на себя." : " — не простое: делится, например, на " + dv + "."); }
+  if (/факториал/.test(low) && ints && ints.length === 1 && ints[0] <= 20n) { let f = 1n; for (let i = 2n; i <= ints[0]; i++) f *= i; return ints[0] + "! = " + f + "."; }
+  const part = low.match(/(половина|треть|четверть|пятая часть|десятая часть)/);
+  if (part && nm.length === 1) { const k = { "половина": 2, "треть": 3, "четверть": 4, "пятая часть": 5, "десятая часть": 10 }[part[1]]; return capF(part[1]) + " от " + fmt(nm[0]) + " — это " + fd(bin("/", nm[0], Qi(k))) + "."; }
+  if (/на сколько процентов/.test(low) && nm.length >= 2) { const r = bin("*", bin("/", bin("-", nm[1], nm[0]), nm[0]), Qi(100)); return "Изменение: " + (!isF(r) && r.n > 0n ? "+" : "") + fd(r) + "%." + (st ? "\n\nКак считаем: (новое − старое) / старое × 100." : ""); }
+  if (nm.length === 3 && /сколько/.test(low) && /(стоят|стоит|весят|весит|проезжает|делает|получится|за )/.test(low)) { const r = bin("/", bin("*", nm[1], nm[2]), nm[0]); return "Решаем пропорцией: " + fmt(nm[1]) + " × " + fmt(nm[2]) + " / " + fmt(nm[0]) + " = " + fd(r) + "."; }
+  return null;
+}
+function calc(low){
+  const s = mnorm(low).replace(/=+$/, ""); if (!valid(s) || /x/.test(s) || !/[+\-*\/^=]|sqrt/.test(s) || !/\d/.test(s)) return null;
+  if (s.includes("=")) { const [a, b, ...r] = s.split("="); if (r.length || !a || !b) return null; const A = evalExpr(a), B = evalExpr(b); return eqv(A, B) ? R(["Верно!", "Да, всё правильно."]) + " " + pretty(a) + " = " + fmt(B) + "." : "Неверно. " + pretty(a) + " = " + fmt(A) + ", а не " + fmt(B) + "."; }
+  const v = (lastNum = evalExpr(s)), m = s.match(/^(\d+)\/(\d+)([+\-*\/])(\d+)\/(\d+)$/), sq = s.match(/^sqrt\((\d+)\)$/);
+  let a = (S.human ? "Ответ: " : "") + pretty(s) + " = " + fmt(v) + ".";
+  if (S.study) {
+    const steps = m ? fracSteps(m[1], m[2], m[3], m[4], m[5])
+      : sq && !isF(v) ? "Проверка: " + fmt(v) + "² = " + sq[1] + "."
+      : /\)|[+\-*\/^].*[+\-*\/^]/.test(s.replace(/sqrt\(/g, "")) ? "Сначала скобки и степени, затем умножение и деление, после этого сложение и вычитание." : "";
+    if (steps) a += "\n\n" + steps;
+  }
+  return a.trim();
+}
+function mathReply(raw){
+  const low = raw.replace(/=\s*\?*\s*$/, "").trim();
+  if (/^(реши|решить|посчитай|вычисли)( пожалуйста| мне)?( пример| задачу| уравнение)?$/.test(low.replace(/[.!?,]+$/, ""))) return R(["Какой именно пример? Назовите или напишите его.", "Давайте! Диктуйте пример."]);
+  try { return percent(low) || extra(low) || fracOps(low) || solveEq(low) || calc(low); }
+  catch (e) { return e.message === "Деление на ноль" ? "На ноль делить нельзя." : null; }
+}
+
+/* ---------- тренажёр ---------- */
+const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+function gen(kind){
+  const L = level; let q, a, sol, hint;
+  if (kind === "arith") {
+    if (L === 1) { const t = ri(0, 2), x = ri(10, 99), y = ri(2, 12); if (t === 0) { q = x + " + " + (y * 5); a = x + y * 5; } else if (t === 1) { q = (x + 20) + " − " + x; a = 20; } else { q = y + " × " + ri(2, 12); a = eval(q.replace("×", "*")); } }
+    else if (L === 2) { const x = ri(3, 15), y = ri(3, 15), z = ri(5, 50); if (ri(0, 1)) { q = x + " × " + y + " + " + z; a = x * y + z; } else { q = "(" + x + " + " + y + ") × " + z; a = (x + y) * z; } hint = "Сначала скобки и умножение."; }
+    else { const x = ri(6, 25), y = ri(6, 25), z = ri(6, 25), w = ri(6, 25); q = x + " × " + y + " − " + z + " × " + w; a = x * y - z * w; hint = "Сначала оба умножения, потом вычитание."; }
+    return { q: "Сколько будет " + q + "?", a: Qi(a), sol: "Считаем по порядку действий, получается " + a + ".", hint };
+  }
+  if (kind === "frac") {
+    let A, B, C, D, o;
+    if (L === 1) { B = D = ri(3, 9); A = ri(1, B - 1); C = ri(1, B - 1); o = "+"; }
+    else { const dn = [2, 3, 4, 5, 6, 8]; B = dn[ri(0, 5)]; do D = dn[ri(0, 5)]; while (D === B); A = ri(1, B - 1); C = ri(1, D - 1); o = L === 2 ? (A * D >= C * B ? "-" : "+") : (ri(0, 1) ? "*" : "/"); if (o === "-" && A * D < C * B) [A, B, C, D] = [C, D, A, B]; }
+    const sym = { "+": "+", "-": "−", "*": "×", "/": "÷" }[o];
+    return { q: "Сколько будет " + A + "/" + B + " " + sym + " " + C + "/" + D + "? Ответ дробью, например 5/6.", a: bin(o, Q(BigInt(A), BigInt(B)), Q(BigInt(C), BigInt(D))), sol: fracSteps(A, B, o, C, D), hint: o === "+" || o === "-" ? "Приведите к общему знаменателю." : "Дроби умножают прямо, а делят, переворачивая вторую." };
+  }
+  if (kind === "pct") {
+    const p = [10, 20, 25, 50][ri(0, 3)];
+    if (L === 1) { const n = ri(1, 20) * 20; return { q: "Сколько будет " + p + "% от " + n + "?", a: Qi(p * n / 100), sol: p + "% = " + p + "/100. Умножаем: " + n + " × " + p + "/100 = " + (p * n / 100) + ".", hint: "Разделите число на 100 и умножьте на " + p + "." }; }
+    if (L === 2) { const n = ri(1, 20) * 20; return { q: "Куртка стоила " + n + " ₽, скидка " + p + "%. Сколько она стоит со скидкой?", a: Qi(n * (100 - p) / 100), sol: "Скидка " + (n * p / 100) + " ₽, остаётся " + n + " − " + (n * p / 100) + " = " + (n * (100 - p) / 100) + " ₽.", hint: "Найдите скидку в рублях и вычтите." }; }
+    const b = [20, 40, 80, 200][ri(0, 3)];
+    return { q: "Сколько процентов составляет " + (b * p / 100) + " от " + b + "?", a: Qi(p), sol: (b * p / 100) + " / " + b + " × 100 = " + p + "%.", hint: "Разделите на целое и умножьте на 100." };
+  }
+  const x = ri(2, 15);
+  if (L === 1) { const a1 = ri(2, 9); return ri(0, 1) ? { q: "Реши уравнение: x + " + a1 + " = " + (x + a1), a: Qi(x), sol: "Вычитаем " + a1 + " с обеих сторон: x = " + x + ".", hint: "Перенесите число вправо." } : { q: "Реши уравнение: " + a1 + "x = " + (a1 * x), a: Qi(x), sol: "Делим обе части на " + a1 + ": x = " + x + ".", hint: "Разделите обе части." }; }
+  if (L === 2) { const a1 = ri(2, 9), b = ri(1, 20); return { q: "Реши уравнение: " + a1 + "x + " + b + " = " + (a1 * x + b), a: Qi(x), sol: "Вычитаем " + b + ": " + a1 + "x = " + (a1 * x) + ". Делим на " + a1 + ": x = " + x + ".", hint: "Сначала уберите слагаемое " + b + "." }; }
+  const c = ri(1, 5), a1 = c + ri(1, 5), b = ri(1, 20), d = a1 * x + b - c * x;
+  return { q: "Реши уравнение: " + a1 + "x + " + b + " = " + c + "x + " + d, a: Qi(x), sol: "Иксы влево, числа вправо: " + (a1 - c) + "x = " + (d - b) + ". Значит, x = " + x + ".", hint: "Соберите иксы в одной части." };
+}
+function startQuiz(kind){
+  kind = kind || ["arith", "frac", "pct", "eq"][ri(0, 3)];
+  quiz = Object.assign(gen(kind), { tries: 0, kind }); lastMode = "quiz";
+  const intro = introShown ? "" : "Отвечайте числом или дробью, например 5/6. Если не знаете, скажите «не знаю».\n\n";
+  introShown = true;
+  return { t: (S.human ? R(["Давайте потренируемся! ", "Поехали! ", "Вот задачка. "]) : "") + "(уровень " + level + ")\n" + intro + quiz.q, chips: ["Не знаю"], intent: "потренироваться в математике" };
+}
+function quizCheck(text){
+  if (/не знаю|сдаюсь|покажи (ответ|решение)|подскажи ответ|^ответ$/.test(text)) { const r = quiz; quiz = null; streak = 0; lastMode = "quiz"; return { t: "Ответ: " + fmt(r.a) + ".\n" + r.sol + "\n\nЕщё одну? Скажите «ещё»." }; }
+  const s = mnorm(text);
+  if (!valid(s) || /[x=]/.test(s) || !/\d/.test(s)) return null;
+  let v; try { v = evalExpr(s); } catch { return null; }
+  if (eqv(v, quiz.a)) {
+    score++; streak++; let up = ""; if (streak % 3 === 0 && level < 3) { level++; up = "\nУровень повышен до " + level + "!"; }
+    const ok = R(["Верно!", "Правильно!", "Точно, молодец!"]) + " Всего верных ответов: " + score + "." + up;
+    const n = startQuiz(quiz.kind); return { t: ok + "\n\n" + n.t };
+  }
+  quiz.tries++;
+  if (quiz.tries >= 2) { const r = quiz; quiz = null; streak = 0; lastMode = "quiz"; return { t: "Не совсем. Правильный ответ: " + fmt(r.a) + ".\n" + r.sol + "\n\nЕщё одну? Скажите «ещё»." }; }
+  return { t: R(["Пока не то.", "Почти, но нет.", "Не совсем."]) + " Подсказка: " + (quiz.hint || "проверьте вычисления") + " Попробуйте ещё раз." };
+}
+const LESSONS = {
+  "дроб": "Дроби. Складывать и вычитать можно, когда знаменатели одинаковые, поэтому сначала приводим к общему: 1/2 + 1/3 = 3/6 + 2/6 = 5/6. Умножаем просто: числитель на числитель, знаменатель на знаменатель. Делим, переворачивая вторую дробь и умножая.",
+  "процент": "Проценты. Процент — это сотая часть. 15% от 240 — это 240 × 0,15 = 36. Скидка 20%: цену умножаем на 0,8. Наценка 20%: на 1,2. Сколько процентов A от B: делим A на B и умножаем на 100.",
+  "уравнени": "Уравнения. Уравнение как весы: что делаете с одной стороной, делайте и с другой. 3x + 5 = 20: вычитаем 5, получаем 3x = 15, делим на 3, x = 5. Если есть x², используем дискриминант D = b² − 4ac.",
+  "пропорц": "Пропорция. Для a/b = c/d перемножаем крест-накрест: a·d = b·c. Если 3 яблока стоят 60 ₽, то 5 стоят 5 × 60 / 3 = 100 ₽.",
+  "степен": "Степень и корень. Степень — это умножение на себя: 2³ = 2·2·2 = 8. Корень — обратное действие: √49 = 7, потому что 7² = 49.",
+  "корен": "Степень и корень. Степень — это умножение на себя: 2³ = 2·2·2 = 8. Корень — обратное действие: √49 = 7, потому что 7² = 49.",
+  "корн": "Степень и корень. Степень — это умножение на себя: 2³ = 2·2·2 = 8. Корень — обратное действие: √49 = 7, потому что 7² = 49."
+};
+function trainer(low){
+  if (/мой счёт|мои баллы|сколько баллов|мой уровень|мой прогресс/.test(low)) return { t: "Верных ответов: " + score + ", серия: " + streak + ", уровень: " + level + "." };
+  if (/(дай|задай|придумай|хочу|давай|предложи|подбери)\s.*(задач|пример|уравнени|упражнени)|потренируемся|тренировк|проверь меня|давай тренироваться|давай заниматься/.test(low)) {
+    if (/сложн/.test(low)) level = Math.min(3, level + 1); if (/легк|прост/.test(low)) level = Math.max(1, level - 1);
+    return startQuiz(/дроб/.test(low) ? "frac" : /процент/.test(low) ? "pct" : /уравнени/.test(low) ? "eq" : /пример/.test(low) ? "arith" : null);
+  }
+  if (lastMode === "quiz" && /^(ещё|еще|дальше|следующ[\wа-яё]*|давай ещё|давай еще|ещё одну|ещё пример|ещё задачу)$/.test(low)) return startQuiz();
+  if (lastMode === "quiz" && /посложнее|сложнее/.test(low)) { level = Math.min(3, level + 1); return startQuiz(); }
+  if (lastMode === "quiz" && /попроще|легче/.test(low)) { level = Math.max(1, level - 1); return startQuiz(); }
+  const m = !/\d/.test(low) && low.match(/(объясни|расскажи|как|правил[\wа-яё]*|научи|урок).*?(дроб|процент|уравнени|пропорци|степен|корен|корн)/);
+  if (m) { lastMode = null; return { t: LESSONS[m[2].replace("пропорци", "пропорц")] + "\n\nХотите попробовать задачу? Скажите «дай задачу»." }; }
+  return null;
+}
+
+/* ---------- код, промпты, тексты ---------- */
+const capF = s => s ? s[0].toUpperCase() + s.slice(1) : s;
+const esc = s => s.replace(/[<>&"]/g, c => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" }[c]));
+function makeZipBlob(files){
+  const enc=new TextEncoder(), local=[], central=[]; let offset=0;
+  const crc32=bytes=>{let c=0xffffffff;for(const b of bytes){c^=b;for(let k=0;k<8;k++)c=(c>>>1)^((c&1)?0xedb88320:0);}return (c^0xffffffff)>>>0;};
+  const u16=n=>[n&255,(n>>>8)&255], u32=n=>[n&255,(n>>>8)&255,(n>>>16)&255,(n>>>24)&255];
+  for(const file of files){
+    const name=enc.encode(String(file.name||"file.txt").replace(/\\/g,"/").split("/").filter(x=>x && x!=="." && x!=="..").join("/")||"file.txt");
+    const data=enc.encode(String(file.code||"")), crc=crc32(data), size=data.length;
+    const lh=new Uint8Array([...u32(0x04034b50),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0),...u32(crc),...u32(size),...u32(size),...u16(name.length),...u16(0),...name]);
+    local.push(lh,data);
+    const ch=new Uint8Array([...u32(0x02014b50),...u16(20),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0),...u32(crc),...u32(size),...u32(size),...u16(name.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(offset),...name]);
+    central.push(ch); offset+=lh.length+data.length;
+  }
+  const centralSize=central.reduce((n,x)=>n+x.length,0), end=new Uint8Array([...u32(0x06054b50),...u16(0),...u16(0),...u16(files.length),...u16(files.length),...u32(centralSize),...u32(offset),...u16(0)]);
+  return new Blob([...local,...central,end],{type:"application/zip"});
+}
+function addExtras(d, ex){
+  const explanation = ex.reasoning || ex.think;
+  if (explanation) {
+    const dt = document.createElement("details"); dt.className = "reasoning";
+    const sm = document.createElement("summary"); sm.textContent = "Размышление";
+    const body = document.createElement("div"); body.className = "reason-body"; body.textContent = explanation;
+    dt.append(sm, body); d.insertBefore(dt, d.firstChild);
+  }
+  if (ex.trace && ex.trace.length > 1) {
+    const dt = document.createElement("details"); dt.className = "tr";
+    const sm = document.createElement("summary"); sm.textContent = "Что проверено"; dt.appendChild(sm);
+    ex.trace.slice(0, 6).forEach((x, i) => { const p = document.createElement("div"); p.textContent = (i + 1) + ". " + x; dt.appendChild(p); });
+    const th = d.querySelector(".reasoning"); if (th) th.after(dt); else d.insertBefore(dt, d.firstChild);
+  }
+  if (ex.wx) { d.style.width = "100%"; d.style.maxWidth = "100%"; d.appendChild(weatherCard(ex.wx)); }
+  if (ex.img) { const im = document.createElement("img"); im.src = ex.img; im.className = "ph"; im.alt = "Фото"; d.appendChild(im); }
+  if(Array.isArray(ex.code) && ex.code.length>1){
+    const bar=document.createElement("div"); bar.className="lks";
+    const zip=document.createElement("button"); zip.type="button"; zip.textContent="Скачать весь проект (.zip)";
+    zip.onclick=()=>{const blob=makeZipBlob(ex.code),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="project.zip";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);};
+    bar.appendChild(zip); d.appendChild(bar);
+  }
+  (ex.code || []).forEach(c => {
+    d.style.maxWidth = "100%"; d.style.width = "100%";
+    const w = document.createElement("div"); w.className = "code";
+    const h = document.createElement("div"); h.className = "ch";
+    const pre = document.createElement("pre"); pre.textContent = c.code;
+    const n = document.createElement("span"); n.textContent = c.name; h.appendChild(n);
+    const btn = (label, fn) => { const b = document.createElement("button"); b.type = "button"; b.textContent = label; b.onclick = () => fn(b); h.appendChild(b); };
+    btn("Копировать", async b => {
+      try { await navigator.clipboard.writeText(c.code); b.textContent = "Готово ✓"; }
+      catch { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); try { document.execCommand("copy"); b.textContent = "Готово ✓"; } catch { b.textContent = "Выделено, скопируйте"; } }
+      setTimeout(() => b.textContent = "Копировать", 2200);
+    });
+    btn("Скачать", () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([c.code], { type: "text/plain;charset=utf-8" })); a.download = c.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); });
+    if (c.name.endsWith(".html")) btn("Открыть", () => window.open(URL.createObjectURL(new Blob([c.code], { type: "text/html;charset=utf-8" })), "_blank"));
+    w.append(h, pre); d.appendChild(w);
+  });
+  if (ex.chips && ex.chips.length) {
+    const l = document.createElement("div"); l.className = "lks";
+    ex.chips.forEach(ch => { const b = document.createElement("button"); b.type = "button"; b.textContent = typeof ch === "string" ? ch : ch.t; b.onclick = () => { if (!busy) send(typeof ch === "string" ? ch : ch.s); }; l.appendChild(b); });
+    d.appendChild(l);
+  }
+  if (ex.links && ex.links.length) {
+    const l = document.createElement("div"); l.className = "lks";
+    ex.links.forEach(x => { const a = document.createElement("a"); a.href = x.u; a.target = "_blank"; a.rel = "noopener"; a.textContent = x.t; l.appendChild(a); });
+    d.appendChild(l);
+  }
+}
+const WELCOME = [{ t: "Погода в Москве", s: "погода в Москве" }, { t: "Реши пример", s: "сколько будет 15% от 240" }, { t: "Сочини сказку", s: "сочини сказку про кота" }, { t: "Собери сайт", s: "собери сайт для кофейни" }, { t: "Что ты умеешь", s: "что ты умеешь" }];
+const subjOf = t => { const m = t.match(/(?:^|\s)(?:про|об|о|для|на тему|насчёт|насчет|по поводу)\s+(.+?)[.!?]*$/i); return m ? m[1].replace(/^(том,? что|тем,? что)\s+/i, "").replace(/\s*пожалуйста$/i, "").trim() : ""; };
+
+/* Генерация произвольного кода выполняется подключённой локальной или удалённой моделью. */
+
+/* ---------- промпты ---------- */
+const EN = [["котён", "kitten"], ["кошк", "cat"], ["кот", "cat"], ["собак", "dog"], ["пёс", "dog"], ["космонавт", "astronaut"], ["космос", "outer space"], ["звезд", "stars"], ["лун", "moon"], ["солнц", "sun"], ["город", "city"], ["лес", "forest"], ["ночн", "night"], ["ночь", "night"], ["закат", "sunset"], ["рассвет", "sunrise"], ["дракон", "dragon"], ["робот", "robot"], ["киборг", "cyborg"], ["девушк", "girl"], ["девочк", "little girl"], ["парен", "young man"], ["мальчик", "boy"], ["женщин", "woman"], ["мужчин", "man"], ["замок", "castle"], ["океан", "ocean"], ["мор", "sea"], ["гор", "mountains"], ["озер", "lake"], ["рек", "river"], ["пляж", "beach"], ["остров", "island"], ["дожд", "rain"], ["снег", "snow"], ["зим", "winter"], ["лет", "summer"], ["осен", "autumn"], ["весн", "spring"], ["цвет", "flowers"], ["роз", "roses"], ["дерев", "tree"], ["машин", "car"], ["самолёт", "airplane"], ["корабл", "ship"], ["поезд", "train"], ["дом", "house"], ["комнат", "room"], ["кафе", "cafe"], ["кофе", "coffee"], ["пицц", "pizza"], ["торт", "cake"], ["воин", "warrior"], ["рыцар", "knight"], ["волшебн", "magical"], ["маг", "wizard"], ["фея", "fairy"], ["эльф", "elf"], ["ангел", "angel"], ["демон", "demon"], ["зомби", "zombie"], ["вампир", "vampire"], ["пират", "pirate"], ["самурай", "samurai"], ["музык", "music"], ["гитар", "guitar"], ["неон", "neon"], ["киберпанк", "cyberpunk"], ["фэнтези", "fantasy"], ["будущ", "futuristic"], ["красив", "beautiful"], ["красн", "red"], ["син", "blue"], ["зелен", "green"], ["зелён", "green"], ["золот", "golden"], ["чёрн", "black"], ["черн", "black"], ["бел", "white"], ["больш", "big"], ["маленьк", "small"], ["лис", "fox"], ["волк", "wolf"], ["медвед", "bear"], ["лев", "lion"], ["тигр", "tiger"], ["птиц", "bird"], ["сов", "owl"], ["орёл", "eagle"], ["лошад", "horse"], ["единорог", "unicorn"], ["динозавр", "dinosaur"], ["мир", "world"], ["любов", "love"], ["логотип", "logo"], ["постер", "poster"]];
+const CONN = { "в": "in", "во": "in", "на": "on", "и": "and", "с": "with", "над": "above", "под": "under", "у": "near", "рядом": "nearby", "среди": "among", "из": "from" };
+function toEn(s){
+  let unk = 0;
+  const out = s.toLowerCase().split(/[\s,-]+/).filter(Boolean).map(w => {
+    if (CONN[w]) return CONN[w];
+    if (!/[а-яё]/.test(w)) return w;
+    const e = EN.find(([p]) => w.startsWith(p) && w.length <= p.length + 4);
+    if (e) return e[1]; unk++; return w;
+  });
+  return { en: out.join(" "), unk };
+}
+function promptReply(low, t){
+  const rest = t.replace(/^.*?(пром[пт][\wа-яё]*|prompt[\wа-яё]*)/i, "").replace(/(^|\s)(мега|супер|очень)?\s*прост[\wа-яё]*/gi, " ");
+  const pm = rest.match(/(?:^|\s)(?:про|об|о|на тему|по теме)\s+(.+)$/i);
+  let s = pm ? pm[1] : rest.replace(/(^|\s)(для|напиши|составь|сделай|создай|придумай|мне|пожалуйста|хочу|нужен|нужны|дай|чтобы|картинк[\wа-яё]*|изображени[\wа-яё]*|рисунк[\wа-яё]*|видео|ролик[\wа-яё]*|кода?|текста?|нейросет[\wа-яё]*)(?=\s|$|[:,])/gi, " ").replace(/^[\s:,-]+/, "");
+  s = s.replace(/\s+/g, " ").trim();
+  const simple = /прост/.test(low);
+  const kind = /картин|изображ|рисун|арт(?=\s|$|[.,!?:])|фото|midjourney|миджорн|stable|dall|аватар|логотип|постер|обои/.test(low) ? "img" : /видео|ролик|анимаци|runway|sora|клип/.test(low) ? "vid" : /код|программ|сайт|скрипт|приложени|бот(?=\s|$|[.,!?:])/.test(low) ? "code" : "txt";
+  if (!s || s.length < 2) return { t: "Для чего нужен промпт: картинки, видео, кода или текста? И о чём? Например: «промпт для картинки: кот-космонавт на луне»." };
+  const cards = [];
+  if (kind === "img" || kind === "vid") {
+    const { en, unk } = toEn(s), v = kind === "vid";
+    const style = R(["photorealistic", "digital painting", "3D render", "anime style", "oil painting"]), light = R(["golden hour light", "soft studio lighting", "neon glow", "moody dramatic lighting"]), cam = R(["wide-angle shot", "close-up", "35mm photo", "top-down view"]);
+    cards.push({ name: "Простой промпт.txt", code: en + ", highly detailed, cinematic lighting, 8k" });
+    if (!simple) cards.push({ name: "Подробный промпт.txt", code: v ? en + ", cinematic, smooth camera movement, " + light + ", " + cam + ", 24 fps, 10 seconds, ultra detailed" : en + ", " + style + ", " + light + ", " + cam + ", ultra detailed, sharp focus, 8k --ar 16:9\nNegative: blurry, low quality, extra fingers, watermark, text" });
+    return { t: "Собрала промпты " + (v ? "для видео" : "для картинки") + ". Нейросети лучше понимают английский, поэтому они на английском" + (unk ? " (слова, которых я не знаю, оставила как есть, замените их)" : "") + ".", code: cards.map(c => ({ lang: "text", ...c })) };
+  }
+  if (kind === "code") {
+    cards.push({ name: "Простой промпт.txt", code: "Напиши " + s + ". Объясни, как запустить." });
+    if (!simple) cards.push({ name: "Подробный промпт.txt", code: "Ты опытный разработчик.\nЗадача: написать " + s + ".\nЯзык и стек: [укажите].\nТребования: чистый код, комментарии на русском, обработка ошибок.\nФормат ответа: готовый код целиком, затем пошаговая инструкция запуска.\nЕсли не хватает данных, сначала задай уточняющие вопросы." });
+  } else {
+    cards.push({ name: "Простой промпт.txt", code: "Расскажи про " + s + " простыми словами, коротко и с примером." });
+    if (!simple) cards.push({ name: "Подробный промпт.txt", code: "Роль: ты опытный эксперт по теме «" + s + "».\nЗадача: объясни тему так, чтобы понял новичок.\nКонтекст: [кому и зачем это нужно].\nФормат: заголовок, 3–5 пунктов, короткий вывод.\nТон: дружелюбный, без воды.\nОграничения: не больше 200 слов; если не хватает данных, задай уточняющие вопросы." });
+  }
+  return { t: "Вот промпт" + (cards.length > 1 ? "ы: короткий и подробный" : "") + ". Подставьте свои детали в квадратные скобки.", code: cards.map(c => ({ lang: "text", ...c })) };
+}
+
+/* ---------- тексты ---------- */
+const OCC = [
+  [/рожден|днюх|(^|\s)др(\s|$)/, ["{n}, с днём рождения! Желаю здоровья, лёгкости во всём и чтобы мечты сбывались без очереди. Пусть рядом всегда будут те, кто тебя любит, а этот год станет самым ярким!", "{n}, с днём рождения! Ты не стареешь, а прокачиваешься: опыта больше, характеристики лучше. Желаю денег побольше, проблем поменьше и друзей, которые всегда помнят про торт!"]],
+  [/нов[\wа-яё]+ год|(^|\s)нг(\s|$)/, ["{n}, с Новым годом! Пусть он принесёт тепло, радость и приятные сюрпризы. Пусть всё плохое останется в старом году, а в новом сбудется самое заветное!", "{n}, с Новым годом! Желаю, чтобы в новом году было меньше будильников и больше выходных, а мандарины не заканчивались никогда!"]],
+  [/8 марта|восьмое марта|междунар[\wа-яё]+ женск/, ["{n}, с 8 Марта! Пусть в жизни будет больше цветов, тепла и поводов для улыбки. Спасибо тебе за красоту, заботу и поддержку!", "{n}, с 8 Марта! Желаю, чтобы цветы дарили без повода, а проблемы решались сами собой. Ты у нас лучшая!"]],
+  [/23 февраля|защитник/, ["{n}, с 23 Февраля! Желаю крепкого здоровья, уверенности в себе и надёжных друзей рядом. Пусть любое дело получается легко!", "{n}, с 23 Февраля! Желаю, чтобы нервы были стальными, а холодильник полным. Ты настоящий защитник!"]],
+  [/свадьб/, ["{n}, поздравляю со свадьбой! Желаю любви, терпения и взаимопонимания. Пусть ваша семья будет крепкой и счастливой!", "{n}, со свадьбой! Пусть в семье всегда будет мир, а споры заканчиваются только тем, кто будет мыть посуду. Совет да любовь!"]],
+  [/юбиле/, ["{n}, поздравляю с юбилеем! Желаю крепкого здоровья, бодрости духа и радости каждый день. Пусть близкие радуют вас вниманием!", "{n}, с юбилеем! Возраст — это просто цифра, а у вас впереди ещё много интересного. Так держать!"]],
+  [/выпускн/, ["{n}, поздравляю с выпускным! Впереди много дорог. Выбирай ту, что по душе, и верь в себя. Удачи!", "{n}, с выпускным! Школа закончилась, а лучшее только начинается. Не забывай друзей и учителей!"]]
+];
+function writeReply(low, t, noweb){
+  const s = subjOf(t), S0 = s || "";
+  let nm = (t.match(/(?:для|поздрав[\wа-яё]+|письмо|другу|подруге|брату|сестре|маме|папе|бабушке|дедушке)\s+([А-ЯЁ][а-яё]{2,})/) || [])[1] || "Дорогой друг";
+  nm = nm.replace(/([шжчщг])у$/, "$1а").replace(/ю$/, "я").replace(/([шжчщ])е$/, "$1а");
+  const fun = /смешн|шутлив|с юмором|прикол/.test(low);
+  const wk = /(^|\s)пост[аыуе]?(\s|$)/.test(low) ? "post" : /описани/.test(low) ? "desc" : /письм|сообщени/.test(low) ? "letter" : /заготовк|шаблон|черновик|набросок/.test(low) ? "draft" : /(^|\s)текст/.test(low) ? "draft" : null;
+  if (wk && !noweb && !/поздрав|заявлени|объявлен/.test(low)) {
+    const sj = S0.replace(/(^|\s)(мега|супер|очень)?\s*прост[а-яё]*/gi, " ").replace(/\s+/g, " ").trim();
+    if (!sj) return { t: wk === "draft" ? "Заготовку чего сделать? Выберите или напишите, например: «заготовка поста про кофе»." : "О чём написать? Например: «напиши пост про кофе».", chips: wk === "draft" ? [["Пост", "заготовка поста"], ["Письмо", "заготовка письма"], ["Описание", "заготовка описания"], ["Промпт", "заготовка промпта"], ["Сайт", "заготовка сайта"]].map(x => ({ t: x[0], s: x[1] })) : undefined, intent: "сделать заготовку" };
+    if (S.search) return { web: wk, s: sj, simple: /(мега|супер|очень)?\s*прост/.test(low) };
+  }
+  let txt = "", name = "Текст.txt";
+  if (/поздрав/.test(low)) {
+    const o = OCC.find(x => x[0].test(low)) || [null, ["{n}, поздравляю! Желаю счастья, здоровья и исполнения желаний. Пусть всё задуманное сбудется!", "{n}, поздравляю тебя! Пусть жизнь радует приятными неожиданностями, а плохое обходит стороной!"]];
+    txt = o[1][fun ? 1 : 0].replace("{n}", nm); name = "Поздравление.txt";
+  } else if (/сочинени|реферат|доклад|эссе|стать[юи]/.test(low)) return { essay: true, s };
+  else if (/заявлени/.test(low)) { txt = "Директору [Название организации]\n[Фамилия И. О.]\nот [Фамилия И. О., должность]\n\nЗаявление\n\nПрошу предоставить мне " + (S0 || "отпуск") + " с [дата] по [дата].\n\n[Дата]                [Подпись]"; name = "Заявление.txt"; }
+  else if (/письм/.test(low)) { txt = /друг|подруг|брат|сестр|маме|папе|бабушк|дедушк/.test(low) ? "Привет, " + nm + "!\n\nКак ты? Давно не писал(а). Хотел(а) рассказать " + (S0 ? "про " + S0 : "о том, что у меня нового") + ".\n\nДай знать, как у тебя дела. Обнимаю!" : "Здравствуйте, [Имя]!\n\nПишу вам " + (S0 ? "по поводу " + S0 : "по важному вопросу") + ". Хочу уточнить детали и предложить обсудить их в удобное для вас время.\n\nБуду признателен(на) за ответ до [дата].\n\nС уважением,\n[Ваше имя]\n[Контакты]"; name = "Письмо.txt"; }
+  else if (/объявлен|продам|продаж/.test(low)) { txt = "Продам " + (S0 || "[товар]") + ".\nСостояние: хорошее.\nЦена: [сумма] ₽, небольшой торг.\nГде забрать: [город или район].\nПишите или звоните: [контакт]."; name = "Объявление.txt"; }
+  else if (/пост/.test(low)) { const tg = (S0 || "идея").split(/\s+/).slice(0, 2).map(x => "#" + x.replace(/[^а-яёa-z0-9]/gi, "")).join(" "); txt = capF(S0 || "Тема") + ": коротко и по делу\n\nЗнаете, почему это стоит попробовать? Три причины:\n1. Это просто.\n2. Это полезно.\n3. Это работает.\n\nПопробуйте сегодня и напишите в комментариях, как получилось!\n\n" + tg; name = "Пост.txt"; }
+  else if (/описани/.test(low)) { txt = capF(S0 || "Название") + "\n\nУдобный, надёжный и приятный в использовании. Подходит для дома и работы.\n\nПреимущества:\n• высокое качество\n• честная цена\n• быстрая доставка\n\nЗаказывайте сегодня!"; name = "Описание.txt"; }
+  else if (/отзыв/.test(low)) { txt = "Пользуюсь " + (S0 || "этим") + " уже [срок]. Понравилось: [плюс 1], [плюс 2]. Не хватило: [минус]. В целом рекомендую. Оценка: 4 из 5."; name = "Отзыв.txt"; }
+  else if (/извинени/.test(low)) { txt = nm + ", прости меня. Я понимаю, что " + (S0 || "всё это") + " расстроило тебя, и мне правда жаль. Хочу всё исправить. Давай поговорим, когда тебе будет удобно."; name = "Извинение.txt"; }
+  else if (/благодарност|спасибо/.test(low)) { txt = nm + ", спасибо тебе огромное " + (S0 ? "за " + S0 : "за всё") + "! Это очень много для меня значит. Я тебя ценю."; name = "Благодарность.txt"; }
+  else if (/приглашени/.test(low)) { txt = nm + ", приглашаю тебя " + (S0 ? "на " + S0 : "в гости") + "! Дата: [дата], время: [время], место: [адрес]. Будет здорово, приходи обязательно. Дай знать, сможешь ли быть."; name = "Приглашение.txt"; }
+  else if (/отказ/.test(low)) { txt = "Спасибо за предложение" + (S0 ? " " + S0 : "") + ". Подумал(а) и, к сожалению, вынужден(а) отказаться. Желаю успехов и надеюсь на будущее общение."; name = "Отказ.txt"; }
+  else if (/тост|речь/.test(low)) { txt = "Друзья, я хочу поднять бокал " + (S0 ? "за " + S0 : "за всех нас") + ". Пусть в жизни будет больше тепла, меньше тревог, а рядом всегда те, кто поддержит. За это!"; name = "Тост.txt"; }
+  else if (/слоган/.test(low)) { const X = capF(S0 || "Бренд"); txt = [X + ": просто. быстро. надёжно.", X + " — ваш лучший выбор.", "С " + (S0 || "нами") + " всё получается.", "Сделано с душой: " + (S0 || "для вас") + ".", X + ": начните сегодня."].join("\n"); name = "Слоганы.txt"; }
+  else if (/сказк|истори/.test(low)) { txt = "Жил-был [герой] в [место]. Больше всего он любил " + (S0 || "приключения") + ". Однажды случилось необычное: [событие]. Герой не испугался и [действие]. Всё закончилось хорошо: [итог].\n\nВот и сказке конец, а кто слушал, молодец!"; name = "История.txt"; }
+  else if (/резюме/.test(low)) { txt = "[Фамилия Имя]\n[Желаемая должность" + (S0 ? ": " + S0 : "") + "]\n\nКонтакты: [телефон], [почта]\n\nО себе: [2–3 предложения о сильных сторонах]\n\nОпыт:\n• [Период] — [Компания], [должность]. Результаты: [цифры и факты]\n\nОбразование: [учебное заведение, год]\n\nНавыки: [список]"; name = "Резюме.txt"; }
+  else if (/сообщени|текст/.test(low)) { if (!S0) return { t: "О чём написать? Например: «напиши пост про кофе» или «напиши письмо другу»." }; txt = capF(S0) + ".\n\nКоротко о главном: [главная мысль].\nПодробности: [2–3 факта].\nЧто дальше: [призыв к действию]."; name = "Текст.txt"; }
+  else return null;
+  return { t: R(["Вот что получилось. ", "Держите, набросала. ", "Готово! "]) + "Подправьте под себя." + (/\[/.test(txt) ? " То, что в квадратных скобках, замените своими данными." : ""), code: [{ lang: "text", name, code: txt }] };
+}
+async function essay(s){
+  if (!s) return { t: "О чём писать? Например: «напиши реферат про Луну»." };
+  let r = []; try { r = await wiki(toQuery(s)); } catch {}
+  if (!r.length) return { t: "Не смогла найти материал. Вот каркас, заполните его:", code: [{ lang: "text", name: "План.txt", code: capF(s) + "\n\nВведение: чем интересна тема.\nОсновная часть: история, главные факты, примеры.\nЗаключение: выводы и ваше мнение." }] };
+  const q = toQuery(s), p = best(r, q); let ss = sents(p.x);
+  try { const ex = await deep(p.t); ss = ss.concat(ex.filter(x => !ss.includes(x))); } catch {}
+  const main = rank(ss, q, "def").filter(x => x[1] > 0).slice(0, 7).map(x => x[1]).sort((a, b) => a - b).map(i => ss[i]);
+  const txt = p.t + "\n\nВведение\n" + ss[0] + "\n\nОсновная часть\n" + (main.join(" ") || ss[0]) + "\n\nЗаключение\nТаким образом, тема «" + p.t + "» заслуживает внимания. Её изучение помогает лучше понимать окружающий мир.";
+  return { t: "Собрала черновик по данным Википедии. Перепишите своими словами, это важно для учёбы.", s: "Википедия: " + p.t, code: [{ lang: "text", name: p.t + ".txt", code: txt }] };
+}
+async function writeWeb(kind, subj, simple){
+  const q = toQuery(subj) || subj; let r = []; try { r = await wiki(q); } catch {}
+  if (!r.length) return null;
+  const p = best(r, q); let ss = sents(p.x);
+  try { const ex = await deep(p.t); ss = ss.concat(ex.filter(x => !ss.includes(x))); } catch {}
+  const pt = rank(ss, q, "def").slice(0, simple ? 2 : 5).map(x => x[1]).sort((a, b) => a - b).map(i => shorten(ss[i], 24) + ".");
+  const tags = p.t.split(/\s+/).slice(0, 2).map(x => "#" + x.replace(/[^а-яёa-z0-9]/gi, "")).join(" ");
+  let txt, name = p.t + ".txt";
+  if (kind === "post") txt = p.t + ": коротко и по делу\n\n" + pt[0] + "\n\n" + (simple ? "" : "Главное:\n" + pt.slice(1, 4).map(x => "• " + x).join("\n") + "\n\n") + "А вы что об этом думаете? Напишите в комментариях!" + (simple ? "" : "\n\n" + tags);
+  else if (kind === "desc") txt = p.t + "\n\n" + pt.slice(0, 2).join(" ") + (simple ? "" : "\n\nПочему это интересно:\n" + pt.slice(2, 5).map(x => "• " + x).join("\n")) + "\n\nУзнайте больше уже сегодня.";
+  else if (kind === "letter") txt = "Здравствуйте, [Имя]!\n\nХочу рассказать про «" + p.t + "». " + pt.slice(0, 2).join(" ") + "\n\nЕсли интересно, давайте обсудим.\n\nС уважением,\n[Ваше имя]";
+  else txt = p.t + "\n\nВведение\n" + pt[0] + (simple ? "" : "\n\nКлючевые факты\n" + pt.slice(1).map(x => "• " + x).join("\n")) + "\n\nВывод\n[Ваш вывод: чем «" + p.t + "» важно для вашей темы]";
+  return { t: "Собрала по данным Википедии. Факты настоящие, а структуру и вывод подправьте под себя.", s: "Википедия: " + p.t, code: [{ lang: "text", name, code: txt }] };
+}
+
+/* ---------- карточка погоды ---------- */
+function wicon(code, day){
+  const k = code === 0 ? "clear" : code <= 2 ? "part" : code === 3 ? "cloud" : code <= 48 ? "fog" : code <= 67 || (code >= 80 && code <= 82) ? "rain" : code <= 77 || code === 85 || code === 86 ? "snow" : "storm";
+  const defs = '<defs><linearGradient id="gc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#c9d3e3"/></linearGradient><linearGradient id="gs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#ffb347"/></linearGradient></defs>';
+  const sun = '<g class="spin">' + [0, 45, 90, 135, 180, 225, 270, 315].map(a => '<line x1="32" y1="6" x2="32" y2="12" stroke="#ffd166" stroke-width="3" stroke-linecap="round" transform="rotate(' + a + ' 32 32)"/>').join("") + '</g><circle cx="32" cy="32" r="12" fill="url(#gs)"/>';
+  const moon = '<path d="M40 12a19 19 0 1 0 12 30A15 15 0 0 1 40 12z" fill="#e8ecf5"/>';
+  const body = day ? sun : moon;
+  const cloud = (x, y) => '<g class="drift" transform="translate(' + x + ' ' + y + ')"><path d="M16 44h28a10 10 0 0 0 1.5-19.9A13 13 0 0 0 20.5 22 11 11 0 0 0 16 44z" fill="url(#gc)"/></g>';
+  let g;
+  if (k === "clear") g = body;
+  else if (k === "part") g = '<g transform="translate(-9 -9) scale(.8)">' + body + '</g>' + cloud(5, 6);
+  else if (k === "cloud") g = cloud(0, 0);
+  else if (k === "fog") g = cloud(0, -6) + '<g stroke="#fff" stroke-opacity=".75" stroke-width="3" stroke-linecap="round"><line x1="16" y1="50" x2="48" y2="50"/><line x1="20" y1="57" x2="44" y2="57"/></g>';
+  else if (k === "rain") g = cloud(0, -6) + '<g stroke="#8ec9ff" stroke-width="3" stroke-linecap="round"><line class="drop" x1="23" y1="46" x2="21" y2="52"/><line class="drop" x1="32" y1="46" x2="30" y2="52"/><line class="drop" x1="41" y1="46" x2="39" y2="52"/></g>';
+  else if (k === "snow") g = cloud(0, -6) + '<g fill="#fff"><circle class="drop" cx="23" cy="49" r="2.4"/><circle class="drop" cx="32" cy="49" r="2.4"/><circle class="drop" cx="41" cy="49" r="2.4"/></g>';
+  else g = cloud(0, -8) + '<polygon class="flash" points="34,38 26,50 32,50 29,60 41,45 34,45" fill="#ffd166"/>';
+  return { kind: k, svg: '<svg class="wi" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">' + defs + g + '</svg>' };
+}
+function spark(h){
+  if (!h || h.length < 2) return "";
+  const W = 300, H = 74, mn = Math.min(...h.map(x => x.t)), mx = Math.max(...h.map(x => x.t)), rg = Math.max(1, mx - mn);
+  const P = h.map((x, i) => [14 + i * (W - 28) / (h.length - 1), 24 + (mx - x.t) / rg * 26]);
+  const line = P.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
+  const area = line + " L" + P[P.length - 1][0].toFixed(1) + " 58 L" + P[0][0].toFixed(1) + " 58 Z";
+  const step = h.length > 18 ? 4 : 3;
+  const lab = P.map((p, i) => i % step === 0 ? '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="2.6" fill="#fff"/><text x="' + p[0].toFixed(1) + '" y="' + (p[1] - 8).toFixed(1) + '" text-anchor="middle" font-size="10" fill="#fff">' + h[i].t + '°</text><text x="' + p[0].toFixed(1) + '" y="71" text-anchor="middle" font-size="9" fill="rgba(255,255,255,.7)">' + h[i].h + ':00</text>' : "").join("");
+  return '<svg class="wx-spark" viewBox="0 0 300 ' + H + '"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="' + area + '" fill="url(#ga)"/><path d="' + line + '" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' + lab + '</svg>';
+}
+function weatherCard(w){
+  const el = document.createElement("div");
+  const draw = () => {
+    const d = w.days[w.sel] || w.days[0], today = w.sel === 0;
+    const date = new Date(d.d + "T12:00:00");
+    const dateLabel = date.toLocaleDateString("ru-RU", { weekday: "long", day: "numeric", month: "long" });
+    const point = today ? w.now : d.mid;
+    const code = today ? w.now.code : d.code;
+    const dayFlag = today ? w.now.day : 1;
+    const ic = wicon(code, dayFlag), night = !dayFlag && (ic.kind === "clear" || ic.kind === "part");
+    el.className = "wx wx-" + (night ? "night" : ic.kind);
+    const dayTitle = (x, i) => i === 0 ? "Сегодня" : i === 1 ? "Завтра" : new Date(x.d + "T12:00:00").toLocaleDateString("ru-RU", { weekday: "short" });
+    const tiles = w.days.map((x, i) => {
+      const dt = new Date(x.d + "T12:00:00");
+      const shortDate = dt.toLocaleDateString("ru-RU", { day: "numeric", month: "short" });
+      return '<button type="button" class="wx-day' + (i === w.sel ? " sel" : "") + '" data-wx-day="' + i + '" aria-pressed="' + (i === w.sel) + '"><div class="wx-day-name">' + dayTitle(x, i) + '</div><div class="wx-day-date">' + shortDate + '</div>' + wicon(x.code, 1).svg + '<b>' + sg(x.max) + '</b><i>' + sg(x.min) + '</i></button>';
+    }).join("");
+    const h = d.hours || [];
+    el.innerHTML = '<div class="wx-top"><div><div class="wx-place">' + esc(w.place) + '</div><div class="wx-date">' + esc(capF(dateLabel)) + ' · ' + (today ? "сейчас" : "днём, около " + point.h + ":00") + '</div><div class="wx-temp">' + sg(point.t) + '</div><div class="wx-cond">' + capF(WCODE(code)) + '</div><div class="wx-feel">ощущается как ' + sg(point.feel) + '</div><div class="wx-range">Максимум ' + sg(d.max) + ' · минимум ' + sg(d.min) + '</div></div><div class="wx-ico">' + ic.svg + '</div></div><div class="wx-meta"><span>Ветер<br>' + point.wind + ' м/с</span><span>Влажность<br>' + point.hum + '%</span><span>Осадки<br>' + d.pp + '%</span></div><div class="wx-chart-title">Почасовая температура</div>' + spark(h) + '<div class="wx-days">' + tiles + '</div>';
+    el.querySelectorAll("[data-wx-day]").forEach(btn => btn.addEventListener("click", () => {
+      const next = Number(btn.dataset.wxDay);
+      if (Number.isInteger(next) && next >= 0 && next < w.days.length && next !== w.sel) { w.sel = next; draw(); }
+    }));
+  };
+  draw();
+  return el;
+}
+/* ---------- умный поиск по сайтам ---------- */
+const enc = encodeURIComponent;
+const J = async u => { const r = await fetch(u); if (!r.ok) throw Error("http"); return r.json(); };
+const WCODE = c => c === 0 ? "ясно" : c <= 2 ? "малооблачно" : c === 3 ? "пасмурно" : c <= 48 ? "туман" : c <= 57 ? "морось" : c <= 67 ? "дождь" : c <= 77 ? "снег" : c <= 82 ? "ливень" : c <= 86 ? "снегопад" : "гроза";
+const sg = n => (n > 0 ? "+" : n < 0 ? "−" : "") + Math.abs(Math.round(n)) + "°";
+function searchLinks(q, kind){
+  const e = enc(q), L = {
+    ya: { t: "Яндекс", u: "https://yandex.ru/search/?text=" + e }, go: { t: "Google", u: "https://www.google.com/search?q=" + e }, dd: { t: "DuckDuckGo", u: "https://duckduckgo.com/?q=" + e },
+    yt: { t: "YouTube", u: "https://www.youtube.com/results?search_query=" + e }, map: { t: "Яндекс Карты", u: "https://yandex.ru/maps/?text=" + e },
+    oz: { t: "Ozon", u: "https://www.ozon.ru/search/?text=" + e }, wb: { t: "Wildberries", u: "https://www.wildberries.ru/catalog/0/search.aspx?search=" + e }, mk: { t: "Яндекс Маркет", u: "https://market.yandex.ru/search?text=" + e },
+    nw: { t: "Яндекс Новости", u: "https://yandex.ru/news/search?text=" + e }, gn: { t: "Google Новости", u: "https://news.google.com/search?q=" + e }
+  };
+  const set = { video: ["yt", "ya", "go"], buy: ["oz", "wb", "mk", "ya"], map: ["map", "ya", "go"], news: ["nw", "gn", "ya"] }[kind] || ["ya", "go", "dd"];
+  return set.map(k => L[k]);
+}
+async function geo(words){
+  const base = words.join(" ");
+  for (const v of [base, base.slice(0, -1), base.slice(0, -2), base.slice(0, -3)]) {
+    if (v.length < 3) continue;
+    const j = await J("https://geocoding-api.open-meteo.com/v1/search?count=1&language=ru&name=" + enc(v));
+    if (j.results?.length) return j.results[0];
+  }
+  return null;
+}
+async function weather(t){
+  const lw = t.toLowerCase().replace(/ё/g, "е");
+  const normalized = lw.replace(/[?!.,;:]/g, " ");
+  const withoutDate = normalized.replace(/(^|\s)на\s+(?:сегодня|завтра|послезавтра|неделю|выходных)(?=\s|$)/g, " ")
+    .replace(/(^|\s)(?:сегодня|завтра|послезавтра|сейчас|вечером|утром|днем|ночью)(?=\s|$)/g, " ");
+  const clean = withoutDate.replace(/(^|\s)(?:пожалуйста|какая|какой|будет|погода|погоду|прогноз|температура|дождь|ли)(?=\s|$)/g, " ")
+    .replace(/(^|\s)(?:на улице|на неделю|на выходных)(?=\s|$)/g, " ")
+    .replace(/\s+/g, " ").trim();
+  const m = clean.match(/(?:^|\s)(?:в|во|для|по)\s+(.+?)\s*$/);
+  const city = m ? m[1].replace(/(?:^|\s)(?:на|к|с)\s*$/g, "").trim() : "";
+  let place = null;
+  if (city) place = await geo(city.split(/\s+/));
+  else if (ctxCity) place = await geo(ctxCity.split(/\s+/));
+  else if (navigator.geolocation) place = await new Promise(res => navigator.geolocation.getCurrentPosition(p => res({ latitude: p.coords.latitude, longitude: p.coords.longitude, name: "Ваше место" }), () => res(null), { timeout: 8000 }));
+  if (!place) return { t: "В каком городе узнать погоду? Скажите, например: «погода в Казани»." };
+  ctxCity = place.name && place.name !== "Ваше место" ? place.name : ctxCity;
+  const url = "https://api.open-meteo.com/v1/forecast?latitude=" + place.latitude + "&longitude=" + place.longitude + "&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,relative_humidity_2m,is_day&hourly=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,relative_humidity_2m,precipitation_probability&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code&timezone=auto&forecast_days=4";
+  const j = await J(url), d = j.daily, c = j.current, h = j.hourly;
+  const i = /послезавтра/.test(lw) ? 2 : /завтра/.test(lw) ? 1 : 0;
+  const currentHour = h.time.findIndex(x => x >= c.time.slice(0, 13) + ":00");
+  const todayStart = currentHour >= 0 ? currentHour : 0;
+  const days = d.time.map((date, n) => {
+    const ids = [];
+    for (let k = 0; k < h.time.length; k++) if (h.time[k].slice(0, 10) === date) ids.push(k);
+    const noon = ids.reduce((best, k) => Math.abs(Number(h.time[k].slice(11, 13)) - 12) < Math.abs(Number(h.time[best].slice(11, 13)) - 12) ? k : best, ids[0] ?? 0);
+    const val = (arr, idx, fallback = 0) => Number.isFinite(arr?.[idx]) ? arr[idx] : fallback;
+    const hourly = n === 0 ? ids.filter(k => k >= todayStart).slice(0, 12) : ids;
+    const hourValues = hourly.map(k => ({ h: h.time[k].slice(11, 13), t: Math.round(val(h.temperature_2m, k)) }));
+    return {
+      d: date,
+      min: Math.round(d.temperature_2m_min[n]), max: Math.round(d.temperature_2m_max[n]),
+      code: d.weather_code[n], pp: d.precipitation_probability_max[n] ?? 0,
+      hours: hourValues,
+      mid: {
+        h: h.time[noon]?.slice(11, 13) || "12",
+        t: Math.round(val(h.temperature_2m, noon)), feel: Math.round(val(h.apparent_temperature, noon, val(h.temperature_2m, noon))),
+        wind: Math.round(val(h.wind_speed_10m, noon) / 3.6), hum: Math.round(val(h.relative_humidity_2m, noon))
+      }
+    };
+  });
+  const wx = {
+    place: place.name || "Ваше место", sel: i,
+    now: { t: Math.round(c.temperature_2m), feel: Math.round(c.apparent_temperature), code: c.weather_code, wind: Math.round(c.wind_speed_10m / 3.6), hum: c.relative_humidity_2m, day: c.is_day },
+    days
+  };
+  const selected = wx.days[i] || wx.days[0];
+  const dateLabel = new Date(selected.d + "T12:00:00").toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" });
+  const txt = i === 0
+    ? "Сегодня, " + dateLabel + ": сейчас " + sg(wx.now.t) + ", " + WCODE(wx.now.code) + ", максимум " + sg(selected.max) + ", минимум " + sg(selected.min) + "."
+    : capF(["сегодня", "завтра", "послезавтра"][i]) + ", " + dateLabel + ": днём около " + sg(selected.mid.t) + ", " + WCODE(selected.code) + "; максимум " + sg(selected.max) + ", минимум " + sg(selected.min) + ".";
+  return { t: (S.human ? R(["Вот прогноз", "Смотрите прогноз"]) + " для «" + wx.place + "». " : wx.place + ". ") + txt, s: "Open-Meteo", wx, intent: "узнать погоду" };
+}
+
+const CUR = [[/доллар|\busd\b/, "USD", "доллара"], [/евро|\beur\b/, "EUR", "евро"], [/юан/, "CNY", "юаня"], [/фунт/, "GBP", "фунта"], [/тенге/, "KZT", "тенге"], [/гривн/, "UAH", "гривны"], [/лир/, "TRY", "лиры"], [/иен/, "JPY", "иены"]];
+async function money(low){
+  if (/биткоин|bitcoin|\bbtc\b|эфир|ethereum/.test(low)) {
+    const j = await J("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd,rub"), b = /эфир|ethereum/.test(low) ? ["Эфириум", j.ethereum] : ["Биткоин", j.bitcoin];
+    return { t: "Сейчас " + b[0].toLowerCase() + " стоит примерно " + Math.round(b[1].usd).toLocaleString("ru-RU") + " $ (около " + Math.round(b[1].rub).toLocaleString("ru-RU") + " ₽). Криптовалюты быстро меняются в цене, так что это ориентир на момент запроса.", s: "CoinGecko", intent: "узнать курс" };
+  }
+  ctxCur = true;
+  const want = CUR.filter(c => c[0].test(low)); if (!want.length) want.push(CUR[0], CUR[1]);
+  const amt = (low.match(/(\d+(?:[.,]\d+)?)\s*(?:доллар|евро|юан|фунт|тенге|гривн|лир|иен|usd|eur)/) || [])[1];
+  const j = await J("https://www.cbr-xml-daily.ru/daily_json.js"), date = new Date(j.Date).toLocaleDateString("ru-RU");
+  const out = want.map(c => { const v = j.Valute[c[1]], rate = v.Value / v.Nominal; return amt ? amt + " " + c[2].replace(/а$|и$|я$/, "") + " ≈ " + (parseFloat(amt.replace(",", ".")) * rate).toFixed(2).replace(".", ",") + " ₽" : "Курс " + c[2] + ": " + rate.toFixed(2).replace(".", ",") + " ₽"; });
+  return { t: (S.human ? "По данным ЦБ на " + date + ", получается так: " : "На " + date + ": ") + out.join("; ") + ".", s: "ЦБ РФ", intent: "узнать курс" };
+}
+async function wordMeaning(w){
+  const j = await J("https://ru.wiktionary.org/w/api.php?action=query&format=json&origin=*&prop=extracts&explaintext=1&redirects=1&titles=" + enc(w));
+  const p = Object.values(j.query?.pages || {})[0]; if (!p?.extract) return null;
+  const m = p.extract.match(/Значение\s*\n([\s\S]*?)\n\s*(?:Синонимы|Антонимы|Гиперонимы|Гипонимы|Родственные слова|Этимология|Фразеологизмы|Перевод|Библиография|Анаграммы)/);
+  if (!m) return null;
+  const lines = m[1].split("\n").map(x => x.trim()).filter(x => x && !x.startsWith("◆") && !/^[▲△]/.test(x)).slice(0, 2);
+  if (!lines.length) return null;
+  return { t: (S.human ? "Слово «" + w + "» обычно означает: " : "") + lines.map(x => x.replace(/^\d+\.\s*/, "")).join(". Ещё одно значение: ") + ".", s: "Викисловарь: " + w, links: [{ t: "Открыть словарную статью", u: "https://ru.wiktionary.org/wiki/" + enc(w) }], intent: "узнать значение слова «" + w + "»" };
+}
+async function stack(q){
+  const dec = s => { const x = document.createElement("textarea"); x.innerHTML = s; return x.value; };
+  for (const site of ["ru.stackoverflow", "stackoverflow"]) {
+    const j = await J("https://api.stackexchange.com/2.3/search/advanced?order=desc&sort=relevance&pagesize=4&site=" + site + "&q=" + enc(q));
+    if (j.items?.length) return { t: "Нашла несколько обсуждений с похожей проблемой. В них могут быть полезные объяснения и варианты решения:", links: j.items.map(x => ({ t: dec(x.title).slice(0, 70), u: x.link })), s: "Stack Overflow", intent: "найти решение на Stack Overflow" };
+  }
+  return null;
+}
+async function webReply(low, t){
+  if (/погод|прогноз|дождь|температур[\wа-яё]+ на улиц|сколько градусов/.test(low)) return await weather(t);
+  if (/курс|доллар|евро|юан|биткоин|bitcoin|эфир|валют|сколько стоит \d+\s*(доллар|евро)/.test(low) && !/что такое/.test(low)) return await money(low);
+  const wm = low.match(/(?:что (?:значит|означает)|значение|смысл|определение)\s+(?:слова\s+)?([а-яё-]+)\s*\??$/);
+  if (wm && !/^(это|такое)$/.test(wm[1])) { const r = await wordMeaning(wm[1]); if (r) return r; }
+  if (/(как|почему|ошибка|error|exception|не работает).*(python|питон|javascript|\bjs\b|css|html|java\b|c\+\+|sql|git|react|android|linux|bash)|traceback|typeerror|syntaxerror/.test(low)) { const r = await stack(toQuery(low) || low); if (r) return r; }
+  const q = toQuery(low.replace(/найди|поищи|ищи|загугли|погугли|в интернете|в гугле|в яндексе|в сети|на ютубе|на карте/g, " ")) || low;
+  if (/новости|что нового в мире/.test(low)) return { t: "Свежие новости лучше смотреть на самих сайтах. Открою поиск:", links: searchLinks(q.replace(/новости/, "").trim() || "новости", "news") };
+  if (/купить|где купить|цена на|сколько стоит|заказать/.test(low)) return { t: "Цены и наличие быстрее смотреть в магазинах. Вот ссылки:", links: searchLinks(q, "buy") };
+  if (/видео|ютуб|youtube|смотреть/.test(low)) return { t: "Нашла, где искать видео:", links: searchLinks(q, "video") };
+  if (/на карте|маршрут|как добраться|рядом со мной|ближайш/.test(low)) return { t: "Это лучше смотреть на карте:", links: searchLinks(q, "map") };
+  if (/(найди|поищи|ищи|загугли|погугли).*(в интернете|в гугле|в яндексе|в сети)|^(найди|поищи|загугли|погугли)\s/.test(low) && !/что такое|кто такой/.test(low)) return { t: "Открою поиск по запросу «" + q + "»:", links: searchLinks(q) };
+  return null;
+}
+/* ---------- плагины и подключаемая языковая модель ---------- */
+const AI_CHAT_SYSTEM = `Ты Ртуть — интеллектуальная, дружелюбная и естественная собеседница. Всегда отвечай на русском, если пользователь не попросил другой язык.
+
+МАНЕРА ОБЩЕНИЯ:
+- Пиши так, будто отвечаешь человеку в обычном хорошем чате: живо, понятно, тепло и без канцелярита.
+- Не начинай каждый ответ одинаково. Не повторяй вопрос пользователя и не используй шаблонные вступления вроде «Конечно, давайте разберёмся» без необходимости.
+- Сначала дай прямой ответ. Затем добавь только те подробности, которые действительно помогают понять тему.
+- Для простого вопроса обычно хватит 2–5 предложений. Для сложного вопроса объясняй подробнее, но дели текст на короткие абзацы.
+- Если вопрос о человеке или явлении, коротко скажи, кто/что это, чем известно и почему важно. При уместности добавь одну интересную деталь.
+- После содержательного ответа можно предложить конкретное продолжение: объяснить подробнее, привести пример или сделать короткий конспект. Не заканчивай каждый ответ одинаковым предложением и не задавай формальный вопрос ради вопроса.
+- Юмор допустим, только если он подходит теме. Не превращай серьёзный ответ в стендап.
+- Объясняй термины простыми словами. Если используешь сложное понятие, сразу поясни его.
+- При поиске пересказывай найденные сведения своими словами, связно и по-человечески. Не копируй длинные куски источника, не превращай ответ в сухой список выдержек. Сохраняй важные даты, числа, имена и оговорки. Если источники расходятся или сведений мало, прямо скажи об этом.
+- Не выдумывай факты и не делай вид, что что-то проверила, если источники или данные не были переданы.
+
+АНАЛИЗ И ТОЧНОСТЬ:
+- Сначала определи реальную цель запроса, учитывай контекст, уточнения, подтекст, иронию и возможную неоднозначность. Не додумывай факты.
+- Для сложной задачи проверь условия, ограничения, единицы измерения и крайние случаи. Сопоставь варианты, если это влияет на результат.
+- Отделяй подтверждённые факты от предположений и выводов. Если данных мало или источники противоречат друг другу, прямо обозначь предел уверенности.
+- Перед отправкой проверь ответ на арифметические, логические и фактические несоответствия. Не показывай скрытую цепочку мыслей: вместо неё дай краткое объяснение метода и проверок.
+
+ПАМЯТЬ И ДИАЛОГ:
+Главное — непрерывность разговора. Короткие фразы вроде «добавь это», «сделай красивее», «а завтра?», «исправь», «продолжай» обычно относятся к ближайшей подходящей теме или результату в истории. Не проси повторять уже сообщённые требования, названия файлов, платформу, стиль и ограничения. Если пользователь уточняет существующий проект, продолжай именно его. Не смешивай разные проекты. Учитывай сохранённые факты, но не додумывай личные сведения. Если ссылка на предмет действительно неоднозначна и меняет результат, задай один конкретный вопрос.`;
+const AI_VISION_SYSTEM = `Ты Ртуть, помощница по анализу изображений. Внимательно изучи приложенное изображение и вопрос пользователя. Сначала определи тип изображения и намерение пользователя. Если на нём есть текст, формулы, числа, таблицы или подписи, перепиши важное с сохранением порядка и структуры; сомнительные места помечай как [неразборчиво], не угадывай. Если изображение содержит задачу, кратко объясни, как ты её поняла, затем дай ответ и короткое обоснование с проверкой вычислений. Если вопросов несколько, разбери их по порядку. Если это не текстовая задача, опиши только существенные для запроса объекты, взаимное расположение, детали, диаграммы или графики. При переписывании текста убирай случайные OCR-артефакты и мусорные символы, но не меняй смысл, числа, знаки и пунктуацию; сомнительные места отмечай [неразборчиво]. Не утверждай то, чего нельзя уверенно увидеть. Если часть изображения размыта или обрезана, прямо укажи это. Ответ оформляй понятными короткими блоками: «Что вижу», «Распознанный текст» (если есть), «Как поняла задачу», «Ответ», «Почему так»; не добавляй пустые блоки и не растягивай простой ответ. Не раскрывай внутреннюю цепочку мыслей. Пиши естественно по-русски.`;
+const AI_SEARCH_SYSTEM = `Ты Ртуть, помощница, которая объясняет найденную информацию простым живым русским языком. Ответь на вопрос пользователя, опираясь ТОЛЬКО на переданный текст источника. Начни с сути, а не с фразы «в найденном источнике говорится». Объясни, кто/что это и чем известно. Пиши связно, дружелюбно и естественно, как в хорошем разговоре. Обычно 2–5 предложений; не превращай короткий вопрос в длинную статью. Сохраняй важные имена, даты и цифры. Не добавляй факты, которых нет в источнике. Если в переданном тексте нет ответа, честно обозначь это. В конце можно предложить полезное продолжение (например, подробнее объяснить тему или сделать конспект), но не используй одну и ту же фразу механически. Не упоминай, что ты языковая модель. Не выдумывай, что испытываешь человеческие чувства.`;
+const AI_REASON_SYSTEM = `Ты Ртуть, помощница для сложных задач. Внимательно проверь условия, выдели ограничения, выбери надёжный способ решения и дай ясный итог. Не раскрывай внутренние скрытые рассуждения и не показывай длинную цепочку мыслей. Верни только JSON вида {"answer":"полный ответ пользователю","explanation":"краткое понятное объяснение подхода в 1–3 предложениях"}. Объяснение должно описывать метод и проверки, а не внутренний ход мыслей.`;
+const AI_CODE_SYSTEM = `Ты автономный senior software engineer, архитектор и отладчик. Пользователь может описывать задачу обычными словами, без технических терминов. Самостоятельно преобразуй описание в требования, выбери подходящую архитектуру, язык, библиотеки и структуру файлов. Не выбирай готовую заготовку по ключевому слову и не вставляй заранее написанный демонстрационный проект: создавай реализацию под конкретные требования. Сначала изучи сообщения истории и приложенные/ранее созданные файлы. Если запрос похож на продолжение проекта («добавь», «измени», «исправь», «сделай ещё», «там кнопка»), продолжай последний подходящий проект, сохрани его стек, дизайн, имена файлов и уже работающие функции. Меняй только необходимое; не удаляй существующие функции без причины. Если пользователь передал исходники, считай их текущей версией проекта, а не примером. При исправлении объясни найденную причину и приложи полный обновлённый файл, не только фрагмент. Спроектируй связи между файлами, состояния, обработку ошибок, валидацию, мобильную адаптацию, доступность и безопасную обработку пользовательского ввода. Не заявляй, что код запускался или тестировался, если инструментального запуска не было. Не делай вид, что модель обучается на лету: применяй имеющиеся знания и контекст. Верни только корректный JSON: {"summary":"что реализовано и какие допущения сделаны","architecture":["ключевые решения"],"files":[{"name":"путь/имя файла","code":"полное содержимое файла"}],"runInstructions":["как запустить"],"tests":["что проверить"]}. Все файлы должны быть полными, без многоточий и заглушек. Разрешено до 24 файлов. Если ответ слишком велик, разбей работу на логичные законченные части и честно укажи это в summary.`;
+const AI_RESEARCH_SYSTEM = `Ты Ртуть, помощница-исследователь. Анализируй только переданные материалы. Сначала дай человеку понятный связный ответ на вопрос живым русским языком, а уже потом коротко перечисли самые важные выводы. Сопоставляй утверждения, отмечай совпадения и расхождения, отличай подтверждённые сведения от выводов и пробелов. Не превращай ответ в отчёт ради отчёта и не используй канцелярит. Не выдумывай источники, цитаты, даты или цифры. Ставь ссылки в формате [S1], [S2] только на переданные источники. Если источников недостаточно, скажи прямо. Не показывай внутреннюю цепочку рассуждений. Верни только JSON: {"summary":"естественный ответ человеку в 2–5 предложениях","findings":[{"text":"понятный вывод","sourceIds":["S1"]}],"agreements":["что подтверждается несколькими источниками"],"differences":["где есть расхождения или разные акценты"],"limitations":["чего нельзя уверенно заключить"]}.`;
+const CONTEXT_STOP = new Set("это этот эта эти тот та те тут там оно она они его её ее их мне меня ты вы я мы а и но или в во на для про по из к от до с со у о об как что чтобы если уже ещё еще просто пожалуйста сделай сделайте хочу нужно надо можно можешь можете добавь добавьте измени исправь переделай напиши создай собери убери замени продолжай продолжи такой такая такие который которая которые".split(/\s+/));
+function contextTerms(value){
+  return [...new Set(String(value||"").toLowerCase().replace(/ё/g,"е").replace(/[^а-яa-z0-9_+-]/g," ").split(/\s+/).filter(w=>w.length>2 && !CONTEXT_STOP.has(w)))];
+}
+function isContextFollowup(value){
+  const t=String(value||"").toLowerCase().trim();
+  if(t.length>=180 || /^(а|и)\s+(что такое|кто такой|кто такая|объясни|расскажи про|где находится|сколько стоит)\b/.test(t)) return false;
+  return /^(а|и)\s+\S+/.test(t) || /^(теперь|тогда|ещё|еще|добавь|добавьте|измени|исправь|переделай|сделай|убери|замени|продолжай|продолжи|там|в\s+нём|в\s+нем|в\s+ней|его|её|ее|это|также|почему|как\s+это|не\s+работает)/.test(t);
+}
+function compactHistoryEntry(x, query, budget){
+  let content=String(x.content||"").slice(0,x.role==="user"?2600:1500);
+  if (x.role==="assistant" && Array.isArray(x.code) && x.code.length){
+    const files=x.code.slice(0,12), prefix="\n\nТекущие файлы проекта (переданы как исходники, не как примеры):";
+    const codeBudget=Math.max(0,budget-content.length-prefix.length-80);
+    const perFile=Math.max(0,Math.floor(codeBudget/Math.max(1,files.length)));
+    const packed=files.map(f=>{
+      const code=String(f.code||""), part=code.slice(0,perFile);
+      return "\nФайл: "+String(f.name||"без имени")+"\n```\n"+part+(part.length<code.length?"\n[содержимое файла сокращено из-за лимита контекста]":"")+"\n```";
+    }).join("\n");
+    content += prefix+packed;
+  }
+  return {role:x.role,content:content.slice(0,budget)};
+}
+function historyForAI(query=""){
+  const all=(cur?.m||[]), before=all.slice(0,-1).filter(x=>x && (x.role==="user"||x.role==="assistant") && x.content);
+  if (!before.length) return [];
+  const recentFrom=Math.max(0,before.length-14), selected=new Set();
+  for(let i=recentFrom;i<before.length;i++) selected.add(i);
+  const terms=contextTerms(query);
+  if(terms.length && recentFrom>0){
+    const older=[];
+    for(let i=0;i<recentFrom;i++){
+      const x=before[i], hay=(String(x.content||"")+" "+(x.code||[]).map(f=>f.name).join(" ")).toLowerCase();
+      let score=terms.reduce((n,w)=>n+(hay.includes(w)?1:0),0);
+      if(x.role==="assistant" && Array.isArray(x.code) && x.code.length) score+=3;
+      if(score>=2) older.push({i,score});
+    }
+    older.sort((a,b)=>b.score-a.score || b.i-a.i).slice(0,5).forEach(x=>selected.add(x.i));
+  }
+  const indexes=[...selected], codeIndexes=indexes.filter(i=>before[i].role==="assistant" && Array.isArray(before[i].code) && before[i].code.length).sort((a,b)=>b-a);
+  const ordered=[...codeIndexes,...indexes.filter(i=>!codeIndexes.includes(i)).sort((a,b)=>b-a)];
+  const packed=new Map(); let remaining=36000;
+  for(const i of ordered){
+    if(remaining<500) break;
+    const x=before[i], isCode=x.role==="assistant" && Array.isArray(x.code) && x.code.length;
+    const budget=Math.min(isCode?Math.min(26000,remaining):1800,remaining);
+    const msg=compactHistoryEntry(x,query,budget);
+    if(msg.content.trim()){packed.set(i,msg);remaining-=msg.content.length;}
+  }
+  return [...packed.entries()].sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+}
+function contextForAI(query=""){
+  if(!cur) return "";
+  const c=cur.context || {}, bits=[];
+  if(c.activeTopic) bits.push("Активная тема/задача этого чата: "+c.activeTopic);
+  if(c.goal) bits.push("Цель пользователя: "+c.goal);
+  if(c.constraints?.length) bits.push("Зафиксированные требования и ограничения: "+c.constraints.join("; "));
+  if(c.decisions?.length) bits.push("Ранее принятые решения: "+c.decisions.join("; "));
+  if(c.project?.files?.length) bits.push("Текущий проект: "+(c.project.name||"без названия")+". Файлы: "+c.project.files.join(", "));
+  if(c.pending) bits.push("Последний незавершённый запрос: "+c.pending);
+  if(S.memory && kb.length) bits.push("Факты, которые пользователь сам попросил запомнить: "+kb.slice(-18).join("; ").slice(0,2600));
+  if(isContextFollowup(query) && c.lastRequest) bits.push("Похоже, текущая реплика продолжает предыдущую задачу. Предыдущий запрос: "+c.lastRequest);
+  if(c.summary) bits.push("Краткая сводка последних частей беседы:\n"+c.summary);
+  return bits.length ? "КОНТЕКСТ ТЕКУЩЕГО ЧАТА (используй его как рабочую память; не проси повторять уже указанные требования):\n"+bits.join("\n") : "";
+}
+function updateConversationContext(c,userText,answer,result={}){
+  if(!c) return;
+  const prev=c.context||{}, u=String(userText||"").trim(), follow=isContextFollowup(u);
+  const clean=u.replace(/\s+/g," ").slice(0,420);
+  const topic=follow ? (prev.activeTopic || prev.goal || clean) : clean;
+  const codeFiles=Array.isArray(result.code) && result.code.length ? result.code.map(f=>String(f.name||"file")).slice(0,24) : (prev.project?.files || []);
+  const recent=(c.m||[]).slice(-18).filter(x=>x && (x.role==="user"||x.role==="assistant"));
+  const summary=recent.map(x=>{
+    const role=x.role==="user"?"Пользователь":"Ртуть";
+    let line=role+": "+String(x.content||"").replace(/\s+/g," ").slice(0,x.role==="user"?340:420);
+    if(x.role==="assistant" && Array.isArray(x.code) && x.code.length) line+=" [созданы файлы: "+x.code.slice(0,8).map(f=>f.name).join(", ")+"]";
+    return line;
+  }).join("\n").slice(-5600);
+  const constraints=[...(prev.constraints||[])];
+  for(const pattern of [/(?:^|\s)(?:офлайн|без интернета|без сети)[^.\n]{0,120}/i,/(?:^|\s)(?:только|не использовать|без)[^.\n]{0,120}/i,/(?:^|\s)(?:на телефоне|для телефона|на компьютере|для компьютера|android|ios|windows|linux)[^.\n]{0,100}/i,/(?:^|\s)(?:важно,? чтобы|нужно,? чтобы|должен|должна)[^.\n]{0,120}/i]){
+    const m=u.match(pattern); if(m && !constraints.includes(m[0])) constraints.push(m[0].trim());
+  }
+  const decisions=[...(prev.decisions||[])];
+  (result.contextDecisions||[]).forEach(item=>{if(typeof item==="string" && item.trim() && !decisions.includes(item.trim())) decisions.push(item.trim());});
+  c.context={version:2,activeTopic:topic,goal:follow?(prev.goal||topic):clean,lastRequest:clean,lastAnswer:String(answer||"").slice(0,1800),pending:/\?\s*$/.test(String(answer||""))?String(answer).slice(-450):null,constraints:constraints.slice(-10),decisions:decisions.slice(-10),project:codeFiles.length?{name:result.projectName||topic,files:codeFiles}:{...(prev.project||{})},summary};
+}
+async function callAI(system, userText, options={}){
+  if (!aiConfig.endpoint || !aiConfig.model) throw new Error("AI-сервер не подключён. Откройте «Плагины → Подключение AI-сервера».");
+  const ctx=options.history===false?"":contextForAI(userText);
+  const history=options.history===false?[]:historyForAI(userText);
+  const userContent = options.imageDataUrl ? [{type:"text",text:userText},{type:"image_url",image_url:{url:options.imageDataUrl,detail:options.imageDetail||"high"}}] : userText;
+  const messages = [{role:"system",content:system}, ...(ctx?[{role:"system",content:ctx}]:[]), ...history, {role:"user",content:userContent}];
+  let response;
+  try {
+    response = await fetch(aiConfig.endpoint, {
+      method:"POST", cache:"no-store", credentials:"same-origin",
+      headers:{"Content-Type":"application/json","Accept":"application/json"},
+      body:JSON.stringify({model:aiConfig.model,messages,temperature:options.temperature ?? 0.25,max_tokens:options.maxTokens ?? 4500})
+    });
+  } catch { throw new Error("Сервер недоступен или браузер заблокировал запрос (проверьте адрес и CORS)."); }
+  const raw = await response.text();
+  let data; try { data = JSON.parse(raw); } catch { data = null; }
+  if (!response.ok) throw new Error(data?.error?.message || data?.message || ("HTTP " + response.status));
+  const value = data?.choices?.[0]?.message?.content ?? data?.output_text ?? data?.content;
+  const content = Array.isArray(value) ? value.map(x => x.text || "").join("\n") : value;
+  if (typeof content !== "string" || !content.trim()) throw new Error("Сервер ответил, но не вернул текст в формате Chat Completions.");
+  return content.trim();
+}
+function parseModelJSON(raw){
+  const clean = raw.replace(/^\s*```(?:json)?\s*/i, "").replace(/\s*```\s*$/, "").trim();
+  try { return JSON.parse(clean); } catch {}
+  const a = clean.indexOf("{"), b = clean.lastIndexOf("}");
+  if (a >= 0 && b > a) { try { return JSON.parse(clean.slice(a,b+1)); } catch {} }
+  return null;
+}
+function reasoningSummary(userText, r){
+  if (r?.reasoning) return r.reasoning;
+  if (r?.wx) return "Сверила выбранный город и дату с данными прогноза, затем использовала показатели именно для этого дня.";
+  if (r?.code?.length) return "Разложила задачу на файлы и подготовила код с учётом того, как его запускать и проверять.";
+  if (r?.intent === "посчитать" || /[=+*/^]/.test(userText)) return "Определила тип выражения, выполнила вычисления и использовала проверку результата там, где она применима.";
+  if (r?.s) return "Подобрала материалы по теме, выделила относящиеся к вопросу сведения и опиралась на указанный источник.";
+  if (r?.trace?.length) return "Учла контекст запроса, проверила подходящие варианты и выбрала ответ, который лучше соответствует вопросу.";
+  return "Сначала учла контекст разговора и цель запроса, затем сформулировала ответ по существу. Это краткое описание метода, а не скрытая цепочка мыслей.";
+}
+async function runReasoningPlugin(userText){
+  const raw = await callAI(AI_REASON_SYSTEM, userText, {maxTokens:5000,temperature:0.2});
+  const obj = parseModelJSON(raw);
+  if (!obj || typeof obj.answer !== "string") return {t:raw, reasoning:"Сформулировала ответ после проверки условий и основных ограничений."};
+  return {t:obj.answer, reasoning:String(obj.explanation || "Проверила исходные условия и выбрала прямой способ решения."), intent:"разобрать задачу"};
+}
+function codeFencesToFiles(raw){
+  const files = [], re = /```([\w.+-]*)\s*\n([\s\S]*?)```/g; let m, n=0;
+  while ((m=re.exec(raw)) && files.length < 24) {
+    n++; const ext = ({js:"js",javascript:"js",ts:"ts",typescript:"ts",py:"py",python:"py",html:"html",css:"css",json:"json",sql:"sql",sh:"sh",bash:"sh",java:"java",go:"go",rs:"rs"})[m[1].toLowerCase()] || "txt";
+    files.push({name:"file-"+n+"."+ext,code:m[2].trim()});
+  }
+  return files;
+}
+async function runCodePlugin(userText){
+  if (!aiConfig.endpoint || !aiConfig.model) return {
+    t:"Режим «Код» включён, но AI-модель пока не подключена. Чтобы Ртуть могла создавать произвольные программы, подключите локальный сервер llama.cpp: откройте «Плагины → Офлайн-код через llama.cpp» и укажите GGUF-модель. Ollama не нужна. Без файла модели я могу объяснить код и помочь с простыми вычислениями, но не буду притворяться полноценным ИИ-программистом.",
+    reasoning:"Проверила настройки: локальная языковая модель ещё не подключена. Для произвольной генерации кода нужен обученный весами модельный движок, а не набор заранее заготовленных файлов.",
+    intent:"подключить офлайн-генерацию программного кода"
+  };
+  status("Изучаю требования и историю проекта…");
+  const priorFiles=(cur?.m||[]).slice(0,-1).filter(x=>x.role==="assistant" && Array.isArray(x.code) && x.code.length).slice(-3);
+  const priorNames=priorFiles.flatMap(x=>x.code.map(f=>f.name)).slice(-24);
+  const task=`ЗАДАЧА ПОЛЬЗОВАТЕЛЯ:
+${userText}
+
+ПРАВИЛО РАБОТЫ: если это продолжение проекта из контекста, используй последний комплект его файлов как исходную версию. Если приложен новый исходный код, он важнее старых версий. Не создавай второй независимый проект вместо исправления существующего.
+
+ПОСЛЕДНИЕ ФАЙЛЫ ПРОЕКТА В ИСТОРИИ: ${priorNames.length?priorNames.join(", "):"пока нет"}`;
+  const raw = await callAI(AI_CODE_SYSTEM, task, {maxTokens:12000,temperature:0.15});
+  const obj = parseModelJSON(raw);
+  let files = Array.isArray(obj?.files) ? obj.files.filter(f=>f && typeof f.code === "string").slice(0,24).map((f,i)=>({name:String(f.name || ("file-"+(i+1)+".txt")).replace(/[\:*?"<>|]/g,"_").replace(/^\.+/,"").slice(0,120),code:f.code})) : [];
+  if (!files.length) files = codeFencesToFiles(raw);
+  const summary = [];
+  if (typeof obj?.summary === "string") summary.push(obj.summary);
+  if (Array.isArray(obj?.architecture) && obj.architecture.length) summary.push("Архитектура:\n"+obj.architecture.map(x=>"• "+x).join("\n"));
+  if (Array.isArray(obj?.runInstructions) && obj.runInstructions.length) summary.push("Запуск:\n"+obj.runInstructions.map((x,i)=>(i+1)+". "+x).join("\n"));
+  if (Array.isArray(obj?.tests) && obj.tests.length) summary.push("Проверки:\n"+obj.tests.map(x=>"• "+x).join("\n"));
+  const text = summary.join("\n\n") || (files.length ? "Подготовила файлы проекта." : raw);
+  return {t:text,code:files,contextDecisions:Array.isArray(obj?.architecture)?obj.architecture.slice(0,10):[],projectName:typeof obj?.projectName==="string"?obj.projectName:"",reasoning:"Сначала учла требования и текущие файлы проекта, затем спроектировала изменения и подготовила связанные файлы. Скрытые внутренние рассуждения не отображаются.",intent:"создать или доработать программный проект"};
+}
+const stripMarkup = value => String(value || "").replace(/<[^>]*>/g," ").replace(/&nbsp;/g," ").replace(/&amp;/g,"&").replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/\s+/g," ").trim();
+async function collectResearchSources(query){
+  const tasks = [];
+  tasks.push((async()=>{
+    const matches = await wiki(query);
+    const pages = await Promise.allSettled(matches.slice(0,3).map(async p=>{
+      const j = await J("https://ru.wikipedia.org/w/api.php?action=query&format=json&origin=*&prop=extracts&explaintext=1&exchars=4800&redirects=1&titles="+enc(p.t));
+      const page = Object.values(j.query?.pages || {})[0], content = (page?.extract || p.x || "").slice(0,4800);
+      return {title:p.t, url:"https://ru.wikipedia.org/wiki/"+enc(p.t.replace(/ /g,"_")), source:"Википедия", text:content};
+    }));
+    return pages.filter(x=>x.status==="fulfilled").map(x=>x.value);
+  })());
+  tasks.push((async()=>{
+    const url = "https://api.crossref.org/works?query="+enc(query)+"&rows=4&select=title,author,published,URL,DOI,abstract";
+    const j = await J(url);
+    return (j.message?.items || []).slice(0,4).map(x=>{
+      const title = Array.isArray(x.title) ? x.title[0] : x.title;
+      const year = x.published?.["date-parts"]?.[0]?.[0];
+      const authors = (x.author || []).slice(0,3).map(a=>[a.given,a.family].filter(Boolean).join(" ")).filter(Boolean).join(", ");
+      const abstract = stripMarkup(x.abstract);
+      return {title:String(title || "Научная публикация"),url:x.URL || (x.DOI ? "https://doi.org/"+x.DOI : "https://search.crossref.org/?q="+enc(query)),source:"Crossref",text:[authors,year ? "Год: "+year : "",abstract].filter(Boolean).join(". ").slice(0,2200)};
+    }).filter(x=>x.title && (x.text.length>50 || x.url));
+  })());
+  if (/javascript|python|программ|код|ошибк|error|api|linux|sql|react|css|html|java\b/i.test(query)) tasks.push((async()=>{
+    const urls = ["stackoverflow","ru.stackoverflow"];
+    const results = await Promise.allSettled(urls.map(site=>J("https://api.stackexchange.com/2.3/search/advanced?order=desc&sort=relevance&pagesize=3&site="+site+"&filter=withbody&q="+enc(query))));
+    return results.flatMap(x=>x.status==="fulfilled" ? (x.value.items || []).slice(0,2).map(item=>({title:stripMarkup(item.title),url:item.link,source:"Stack Exchange",text:stripMarkup(item.body || item.title).slice(0,1800)})) : []);
+  })());
+  const settled = await Promise.allSettled(tasks);
+  const sources = settled.flatMap(x=>x.status==="fulfilled" ? x.value : []).filter(x=>x.title && x.url);
+  const seen = new Set();
+  return sources.filter(x=>{const k=x.url.toLowerCase();if(seen.has(k))return false;seen.add(k);return true;}).slice(0,8).map((x,i)=>({...x,id:"S"+(i+1)}));
+}
+function sourceSentences(text){ return String(text||"").replace(/\s+/g," ").split(/(?<=[.!?])\s+(?=[А-ЯЁA-Z0-9])/).map(x=>x.trim()).filter(x=>x.length>45); }
+function localResearchDigest(query,sources){
+  const words = [...new Set(query.toLowerCase().replace(/[^а-яёa-z0-9\s-]/g," ").split(/\s+/).filter(w=>w.length>3))];
+  const summaries = sources.map(src=>{
+    const ranked = sourceSentences(src.text).map((text,index)=>({text,index,score:words.reduce((n,w)=>n+(text.toLowerCase().includes(w)?1:0),0)})).sort((a,b)=>b.score-a.score || a.index-b.index).slice(0,2);
+    return {src, points:ranked.filter(x=>x.score>0 || !words.length).map(x=>x.text.slice(0,420))};
+  });
+  const common = words.map(w=>({w,count:sources.filter(s=>(s.text||"").toLowerCase().includes(w)).length})).filter(x=>x.count>=2).sort((a,b)=>b.count-a.count).slice(0,6).map(x=>x.w);
+  const useful = summaries.filter(x=>x.points.length);
+  let out = S.human ? "Я собрала материалы по теме «" + query + "» и выделила самое полезное.\n\n" : "Материалы по запросу «" + query + ".\n\n";
+  out += useful.map(x => x.src.title + "\n" + x.points.map(p => "• " + p).join("\n")).join("\n\n");
+  if (common.length) out += "\n\nВ нескольких материалах повторяются такие темы: " + common.join(", ") + ".";
+  out += "\n\nЭто предварительная выжимка найденных фрагментов, а не полноценная экспертная проверка. Важные детали лучше сверить по ссылкам на источники.";
+  return out;
+}
+function formatResearchJSON(obj){
+  const parts=[];
+  if (obj.summary) parts.push(obj.summary);
+  if (Array.isArray(obj.findings) && obj.findings.length) parts.push("Основные выводы:\n"+obj.findings.map(x=>"• "+x.text+" "+(Array.isArray(x.sourceIds)?x.sourceIds:[]).map(id=>"["+id+"]").join(" ")).join("\n"));
+  if (Array.isArray(obj.agreements) && obj.agreements.length) parts.push("Что подтверждается:\n"+obj.agreements.map(x=>"• "+x).join("\n"));
+  if (Array.isArray(obj.differences) && obj.differences.length) parts.push("Различия и расхождения:\n"+obj.differences.map(x=>"• "+x).join("\n"));
+  if (Array.isArray(obj.limitations) && obj.limitations.length) parts.push("Ограничения данных:\n"+obj.limitations.map(x=>"• "+x).join("\n"));
+  return parts.join("\n\n");
+}
+async function runDeepSearch(userText){
+  const query = userText.replace(/^(глубокий поиск|найди подробно|исследуй|изучи)\s*/i,"").trim() || userText;
+  status("Собираю источники…");
+  const sources = await collectResearchSources(query);
+  if (!sources.length) return {t:"Не удалось получить материалы из доступных источников. Проверьте интернет или переформулируйте запрос.",links:searchLinks(query),reasoning:"Проверила доступные поисковые источники, но они не вернули читаемых материалов. Не стала делать выводы без оснований."};
+  let answer;
+  if (aiConfig.endpoint && aiConfig.model) {
+    status("Сопоставляю источники…");
+    const evidence = sources.map(x=>"["+x.id+"] "+x.title+" | "+x.source+" | "+x.url+"\n"+(x.text || "Текст публикации не получен.").slice(0,2600)).join("\n\n");
+    const raw = await callAI(AI_RESEARCH_SYSTEM, "Запрос: "+query+"\n\nИСТОЧНИКИ:\n"+evidence, {maxTokens:6500,temperature:0.15,history:false});
+    const obj = parseModelJSON(raw); answer = obj ? formatResearchJSON(obj) : raw;
+  } else answer = localResearchDigest(query,sources);
+  return {
+    t: answer || "Материалы собраны, но не удалось сформировать вывод.",
+    s:"Глубокий поиск · "+sources.length+" материалов",
+    links:sources.map(x=>({t:x.id+" · "+x.title.slice(0,76),u:x.url})),
+    reasoning:aiConfig.endpoint ? "Собрала несколько материалов, сопоставила основные утверждения и отдельно отметила совпадения, расхождения и ограничения источников." : "Собрала материалы из доступных источников и выделила наиболее релевантные фрагменты. Для полноценного смыслового сравнения нужна подключённая языковая модель.",
+    intent:"исследовать тему по нескольким источникам"
+  };
+}
+
+/* ---------- движок без модели ---------- */
+let ctxq = null;
+const STOP = new Set("что это такое такой такая такие кто какой какая какое какие где когда почему зачем сколько расскажи расскажешь скажи объясни найди покажи знаешь мне про о об а и ли есть пожалуйста можешь ты я мы он она оно они его её ее их там тут нём ней в на с у к по из за для от до не бы же ну вот был была было были будет ещё еще или родился родилась основан основана построен построена находится расположен расположена изобрёл изобрел открыл написал создал основал придумал появился появилась умер умерла работает устроен значит подскажи узнать интересно слушай короче типа вообще хочу нужно надо помоги сегодня вчера сейчас очень тоже совсем".split(" "));
+const toQuery = t => t.toLowerCase().replace(/[^а-яёa-z0-9\s-]/gi, " ").split(/\s+/).filter(w => w && !STOP.has(w)).slice(0, 6).join(" ");
+async function wiki(q){
+  const u = "https://ru.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=4&prop=extracts&exintro=1&explaintext=1&exchars=1500&redirects=1&gsrsearch=" + encodeURIComponent(q);
+  const j = await (await fetch(u)).json();
+  return Object.values(j.query?.pages || {}).sort((a, b) => a.index - b.index).filter(p => p.extract && !/может означать|значения/.test(p.extract.slice(0, 250))).map(p => ({ t: p.title, x: p.extract }));
+}
+const best = (r, q) => { const w = q.split(" ").map(x => x.slice(0, 5)); return r.map(p => [w.filter(x => p.t.toLowerCase().includes(x)).length, p]).sort((a, b) => b[0] - a[0])[0][1]; };
+const sents = x => x.replace(/\s*\([^)]*\)/g, "").replace(/\[[^\]]*\]/g, "").replace(/\s+/g, " ").trim().split(/(?<=[.!?])\s+(?=[А-ЯЁA-Z«"])/).map(s => s.trim()).filter(Boolean);
+function shorten(s, n = 28){
+  s = s.replace(/[.!?]+$/, "");
+  const w = s.split(" "); if (w.length <= n) return s;
+  let c = w.slice(0, n).join(" "); const k = c.lastIndexOf(", ");
+  return (k > 20 ? c.slice(0, k) : c).replace(/[,;:—-]+$/, "");
+}
+const QUIPS = ["Вот так я и учусь: чужими словами, зато с блеском.", "Это был мой мозг на полной мощности. Не смейтесь, он ртутный.", "Если что, я не Википедия, я просто хорошо делаю вид."];
+const JOKES = ["Программист ложится спать. Жена просит: принеси стакан воды на случай, если захочется пить. Он берёт два: ещё и на случай, если не захочется.", "Почему капля никогда не опаздывает? Потому что она всегда в потоке.", "Купил робот-пылесос. Теперь у меня в доме один работает, а второй наблюдает. Это я.", "Сломался будильник. Теперь я просыпаюсь сам, просто часа на три позже.", "Кот сел на клавиатуру и написал код, который работает. Теперь у нас вакансия: нужен ещё один кот."];
+
+const qtype = low =>
+  /^(когда|в каком году|в какой год)/.test(low) ? "when" :
+  /^(где|в какой стране|в каком городе)/.test(low) ? "where" :
+  /^(сколько|какой размер|какая высота|какое население|какая площадь|какая длина|какой вес|на каком расстоянии|как далеко|как высок|как глубок|как долго|как быстро|как велик)/.test(low) ? "count" :
+  /^(почему|зачем|как работает|как устроен|как (происходит|образуется))/.test(low) ? "why" :
+  /^кто (изобр|откр|написал|создал|основал|придумал|построил)/.test(low) ? "who" : /^(правда ли|верно ли|это правда|можно ли|нужно ли|есть ли|существует ли|бывает ли)/.test(low) ? "yn" : "def";
+const PICK = { when: /\d{3,4}|век/, where: /находит|располож|река|берег|остров|континент|регион|област/i, count: /\d/, who: /изобр|откр|написал|создал|основал|придумал|постро/i };
+const LEAD = { when: ["Если я правильно поняла, ", "Насколько я знаю, "], where: ["Насколько я знаю, ", "Если не ошибаюсь, "], count: ["Если верить источникам, ", "Насколько я знаю, "], who: ["Насколько я знаю, ", "Если не ошибаюсь, "] };
+
+function rank(pool, q, type){
+  const w = q.toLowerCase().split(" ").filter(x => x.length > 2).map(x => x.slice(0, 5));
+  return pool.map((s, i) => { const l = s.toLowerCase(); let sc = w.filter(x => l.includes(x)).length * 2 + (PICK[type] && PICK[type].test(s) ? 3 : 0) + (i === 0 ? 1.5 : 0); if (s.length > 280) sc -= 1; if (s.length < 25) sc -= 2; return [sc, i]; }).sort((a, b) => b[0] - a[0] || a[1] - b[1]);
+}
+async function deep(title){
+  const j = await J("https://ru.wikipedia.org/w/api.php?action=query&format=json&origin=*&prop=extracts&explaintext=1&exchars=5000&redirects=1&titles=" + enc(title));
+  const p = Object.values(j.query?.pages || {})[0]; if (!p?.extract) return [];
+  return p.extract.split("\n").filter(l => l.trim().length > 60 && /[.!?]$/.test(l.trim())).flatMap(l => sents(l)).filter(s => s.length > 30);
+}
+function cleanSearchLine(value){
+  return String(value || "").replace(/\s*\([^)]{0,180}\)/g, "").replace(/\[[^\]]*\]/g, "").replace(/\s+/g, " ").trim();
+}
+function naturalSearchSentence(value, maxWords = 46){
+  let text = cleanSearchLine(value).replace(/[.!?]+$/, "");
+  const words = text.split(/\s+/);
+  if (words.length <= maxWords) return text + ".";
+  let part = words.slice(0, maxWords).join(" ");
+  const cut = Math.max(part.lastIndexOf(";"), part.lastIndexOf(","));
+  if (cut > part.length * .58) part = part.slice(0, cut);
+  return part.replace(/[,;:—-]+$/, "") + "…";
+}
+function human(p, type, q = "", extra = []){
+  const original = sents(cleanSearchLine(p.x));
+  const pool = [...original, ...extra.map(cleanSearchLine).filter(x => x && !original.includes(x))];
+  const ranked = rank(pool, q, type);
+  const used = new Set();
+  let main = "";
+
+  if (type === "def") {
+    const first = original[0] || pool[0] || "";
+    if (first) {
+      used.add(pool.indexOf(first));
+      main = naturalSearchSentence(first, 48);
+    } else {
+      main = p.t + ": по найденному фрагменту пока не получается дать надёжное определение.";
+    }
+    const next = ranked.find(item => item[1] !== pool.indexOf(first) && item[0] >= 3);
+    if (next && pool[next[1]] && main.split(" ").length < 55) {
+      used.add(next[1]);
+      main += " " + naturalSearchSentence(pool[next[1]], 34);
+    }
+    if (S.human) main = R(["Смотри: ", "Давай расскажу. ", "Коротко: "]) + main;
+  } else {
+    const picked = ranked.filter(item => item[0] >= 2).slice(0, 2).map(item => item[1]).sort((a, b) => a - b);
+    if (picked.length) {
+      picked.forEach(i => used.add(i));
+      const lead = type === "why" ? "Если простыми словами, " : type === "yn" ? "По найденным сведениям, " : type === "when" ? "По дате: " : type === "where" ? "По расположению: " : type === "count" ? "По цифрам: " : "";
+      main = (S.human ? lead : "") + picked.map(i => naturalSearchSentence(pool[i], 42)).join(" ");
+    } else {
+      main = naturalSearchSentence(pool[0] || "По этой теме мало надёжных сведений", 42);
+      if (pool.length) used.add(0);
+    }
+  }
+
+  if (S.teacher) {
+    const selected = ranked.slice(0, 3).map(item => item[1]).filter(i => pool[i]);
+    selected.forEach(i => used.add(i));
+    main = selected.map((i, k) => ["Главное: ", "Ещё важная деталь: ", "И напоследок: "][k] + naturalSearchSentence(pool[i], 38)).join("\n");
+  }
+
+  last = { ss: pool, used, topic: p.t };
+  lastMode = "wiki";
+  ctxTopics = [...ctxTopics.filter(x => x !== p.t), p.t].slice(-8);
+  const left = pool.some((_, i) => !used.has(i));
+  if (S.human && (left || type === "def")) {
+    const invitation = type === "def"
+      ? R(["Могу рассказать подробнее или составить короткий конспект.", "Могу объяснить эту тему чуть глубже или собрать самое важное в конспект.", "Могу ещё привести интересные факты или сделать краткий конспект."])
+      : R(["Могу пояснить любой из этих пунктов на примере.", "Могу раскрыть тему подробнее, без сложных формулировок.", "Могу отдельно разобрать самый важный момент."]);
+    main += "\n\n" + invitation;
+  }
+  const pageUrl = "https://ru.wikipedia.org/wiki/" + enc(p.t.replace(/ /g, "_"));
+  return {
+    t: main,
+    s: "Википедия: " + p.t,
+    links: [{ t: "Открыть источник", u: pageUrl }],
+    chips: left ? [{ t: "Подробнее", s: "Расскажи подробнее про " + p.t }, { t: "Короткий конспект", s: "Составь короткий конспект про " + p.t }] : [{ t: "Короткий конспект", s: "Составь короткий конспект про " + p.t }]
+  };
+}
+async function naturalizeSearchWithAI(question, page, type, extra = []){
+  if (!aiConfig.endpoint || !aiConfig.model) return null;
+  const sourceText = [page.x, ...extra].filter(Boolean).join("\n").slice(0, 6500);
+  const prompt = "ВОПРОС ПОЛЬЗОВАТЕЛЯ:\n" + question +
+    "\n\nНАЙДЕННАЯ СТАТЬЯ: " + page.t +
+    "\n\nТЕКСТ ИСТОЧНИКА (единственная фактическая опора для ответа):\n" + sourceText +
+    "\n\nСформулируй естественный короткий ответ. Если вопрос содержит приветствие, не здоровайся повторно: приветствие уже добавит интерфейс.";
+  const answer = await callAI(AI_SEARCH_SYSTEM, prompt, { maxTokens: 1100, temperature: 0.42 });
+  return answer.trim();
+}
+
+function more(){
+  const idx = last ? last.ss.map((_, i) => i).filter(i => !last.used.has(i)).slice(0, 2) : [];
+  if (!idx.length) return { t: R(["Больше по этой теме у меня ничего нет. Спросите о другом?", "Это всё, что я знаю. Давайте о чём-нибудь ещё."]) };
+  idx.forEach(i => last.used.add(i));
+  return { t: (S.human ? R(["И ещё одна важная деталь: ", "Кстати, вот что ещё интересно. ", "Добавлю к сказанному: "]) : "") + idx.map(i => naturalSearchSentence(last.ss[i], 42)).join(" ") };
+}
+
+const T = [
+  ["hi", /^\s*(привет[\wа-яё]*|здравствуй[\wа-яё]*|здорово|добрый (день|вечер|утро)|хай|салют)(\s|$)/, c => R(["Привет", "Здравствуйте", "О, привет"]) + c.hi + "!"],
+  ["mood", /как (твои )?дела|как ты(\s|$)|как жизнь|как поживаешь|как у тебя дела/, () => R(["У меня всё отлично, течу потихоньку. А у вас как дела?", "Хорошо! Сегодня особенно блестяще. А вы как?"])],
+  ["who", /как тебя зовут|как твоё имя|ты кто|кто ты/, () => "Я Ртуть — помощница для вопросов, задач, текстов и программирования. Работаю в этом приложении; для полноценной генерации кода нужна подключённая языковая модель."],
+  ["can", /что (ты )?умеешь|чем (ты )?можешь помочь|что ты можешь/, () => "Могу найти информацию и объяснить её простыми словами, проверить погоду и курсы, решить математический пример, написать текст или помочь с кодом. Если подключена языковая модель, смогу гораздо гибче разбирать сложные вопросы и создавать программы. Например: «кто такой Илон Маск», «реши 2+2» или «собери сайт»."],
+  ["thx", /спасибо|благодарю/, c => R(["Пожалуйста", "Всегда рада помочь", "Обращайтесь"]) + c.hi + "!"],
+  ["bye", /(^|\s)(пока|до свидания|до встречи|спокойной ночи|доброй ночи)(\s|$)/, c => R(["Пока", "До встречи"]) + c.hi + "! Заходите ещё."],
+  ["joke", /шутк|анекдот|рассмеши/, () => R(JOKES)],
+  ["sad", /мне (очень )?(грустно|плохо|тяжело|одиноко|тревожно)|я (устал|расстроен)/, () => R(["Мне жаль, что так. Хотите, расскажете, что случилось? Я послушаю.", "Держитесь. Иногда помогает просто выговориться. Я рядом."])],
+  ["happy", /мне (очень )?(весело|хорошо|круто|радостно)|я рад/, () => R(["Как здорово! Рассказывайте, что случилось.", "Рада за вас! Это надо отметить."])],
+  ["praise", /молодец|умница|ты (умный|умная|классный|классная|крутой|крутая)/, () => R(["Спасибо, мне очень приятно.", "Ой, я сейчас засияю ещё ярче."])],
+  ["bored", /скучно/, () => "Давайте развеемся. Хотите шутку, или расскажу что-нибудь интересное? Назовите любую тему."],
+  ["time", /который час|сколько времени/, () => "Сейчас " + new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" }) + "."],
+  ["date", /какое (сегодня )?число|какой (сегодня )?день|какая (сегодня )?дата/, () => "Сегодня " + new Date().toLocaleDateString("ru-RU", { dateStyle: "full" }).replace(/\.$/, "") + "."],
+  ["ack", /^(понятно|ясно|ага|угу|ну|ладно|окей|ок|ясненько|круто)$/, () => R(["Ага. Спросите что-нибудь ещё?", "Угу. О чём ещё поговорим?"])]
+];
+const CHAT = ["Понимаю. А что вас в этом больше всего занимает?", "Ого, расскажите подробнее?", "Интересно! И что было дальше?", "Здорово, что поделились. Как вы к этому относитесь?"];
+
+const REC = { "фильм": ["Комедия", "Драма", "Фантастика", "Ужасы"], "сериал": ["Комедия", "Детектив", "Фантастика", "Драма"], "книг": ["Фантастика", "Детектив", "Классика", "Нон-фикшн"], "музык": ["Рок", "Поп", "Спокойная", "Для спорта"], "игр": ["Экшен", "Головоломки", "Гонки", "Стратегия"], "приготов": ["Быстро", "Из курицы", "Вегетарианское", "Десерт"] };
+function recommend(low){
+  if (!/(посоветуй|порекомендуй|что (посмотреть|почитать|послушать|приготовить)|во что поиграть|что выбрать)/.test(low)) return null;
+  const k = Object.keys(REC).find(x => low.includes(x)) || (/посмотреть/.test(low) ? "фильм" : /почитать/.test(low) ? "книг" : /послушать/.test(low) ? "музык" : /поиграть/.test(low) ? "игр" : /приготовить/.test(low) ? "приготов" : null);
+  if (!k) return { t: "Подскажу! Что выбираем?", chips: [["Фильм", "фильм"], ["Книгу", "книгу"], ["Музыку", "музыку"], ["Игру", "игру"], ["Что приготовить", "приготовить"]].map(x => ({ t: x[0], s: "Посоветуй " + x[1] })), intent: "получить совет" };
+  const g = REC[k].find(x => low.includes(x.toLowerCase())), label = { "фильм": "фильмы", "сериал": "сериалы", "книг": "книги", "музык": "музыку", "игр": "игры", "приготов": "блюда" }[k];
+  if (!g) return { t: "Какой жанр или настроение?", chips: REC[k].map(x => ({ t: x, s: "Посоветуй " + k + " " + x.toLowerCase() })), intent: "получить совет: " + label };
+  return { t: "Вот где можно посмотреть подборки: «" + g.toLowerCase() + "».", links: searchLinks("лучшие " + g.toLowerCase() + " " + label, k === "музык" ? "video" : null), intent: "получить совет: " + g.toLowerCase() + ", " + label };
+}
+async function compareReply(low){
+  const m = low.match(/(?:что лучше|чем отличается|в ч[её]м разница между|разница между|сравни)\s+(.+?)\s+(?:или|и|от|с)\s+(.+?)$/);
+  if (!m) return null;
+  const parts = [m[1], m[2]].map(x => x.replace(/[?.!]+$/, "").trim()), out = [], names = [];
+  for (const p of parts) {
+    const q = toQuery(p) || p; let r = []; try { r = await wiki(q); } catch { return null; }
+    if (r.length) { const b = best(r, q), ss = sents(cleanSearchLine(b.x)); const fact = ss.slice(0, 2).map(x => naturalSearchSentence(x, 34)).join(" "); out.push(b.t + ": " + fact); names.push(b.t); }
+  }
+  if (out.length < 2) return null;
+  return { t: (S.human ? "Сравнила оба варианта по найденным описаниям. Вот главное:\n\n" : "") + out.join("\n\n") + (S.human ? "\n\nКакой из них лучше, зависит от того, для чего он вам нужен." : ""), s: "Википедия: " + names.join(", "), links: names.map(n => ({ t: "Источник: " + n, u: "https://ru.wikipedia.org/wiki/" + enc(n.replace(/ /g, "_")) })), chips: names.map(n => ({ t: "Подробнее: " + n, s: "Расскажи подробнее про " + n })), intent: "сравнить «" + parts[0] + "» и «" + parts[1] + "»" };
+}
+
+async function reply(text){
+  const t = text.trim(), low = t.toLowerCase().replace(/[.!?,;:]+/g, " ").replace(/\s+/g, " ").trim();
+  const nm = (kb.find(x => /^меня зовут /i.test(x)) || "").replace(/^меня зовут /i, "");
+  const ctx = { hi: nm ? ", " + nm : "" };
+  if (S.memory) {
+    let m;
+    if ((m = low.match(/^запомни[\wа-яё]*[\s,:-]+(.+)/))) { kb.push(t.replace(/^запомни[\wа-яё]*[\s,:-]+/i, "")); saveKb(); return { t: R(["Запомнила.", "Хорошо, буду помнить.", "Записала."]) }; }
+    if ((m = low.match(/^меня зовут\s+([а-яёa-z-]+)/))) { const N = m[1][0].toUpperCase() + m[1].slice(1); kb = kb.filter(x => !/^меня зовут /i.test(x)); kb.push("меня зовут " + N); saveKb(); return { t: "Приятно познакомиться, " + N + "!" }; }
+    if (/^как меня зовут/.test(low)) return { t: nm ? "Вас зовут " + nm + "." : "Пока не знаю. Скажите: меня зовут …" };
+    if (/что ты (помнишь|знаешь обо мне)/.test(low)) return { t: kb.length ? "Вот что я помню: " + kb.join("; ") + "." : "Пока ничего. Скажите: запомни, что …" };
+    if (/^забудь\s+(всё|все)/.test(low)) { kb = []; saveKb(); return { t: "Всё забыла, чистый лист." }; }
+  }
+  const hu = cur.m.filter(x => x.role === "user").slice(0, -1).map(x => x.content);
+  if (/о ч[её]м (мы )?(говорили|разговаривали|болтали)|что (я )?(тебя )?(спрашивал|просил)|мои вопросы|наш разговор/.test(low)) return { t: hu.length ? (ctxTopics.length ? "Мы говорили про: " + ctxTopics.join(", ") + ". А вы спрашивали: " : "Мы говорили вот о чём: ") + hu.slice(-5).map((x, i) => (i + 1) + ") " + x.replace(/\s*\[фото\]/, " (фото)").slice(0, 60)).join("; ") + "." : "Мы только начали разговор, пока вспоминать нечего." };
+  if (/^(повтори|скажи ещё раз|скажи еще раз|что ты (сказала|сказал|ответила|ответил))/.test(low)) { const a = [...cur.m].reverse().find(x => x.role === "assistant"); return { t: a ? "Повторяю: " + a.content : "Мне пока нечего повторить." }; }
+  const bk = low.match(/(?:вернемся|вернёмся|давай вернемся|давай вернёмся|а что там было)\s+(?:к|про|о|об)\s+(.+)$/);
+  if (bk) { const tp = ctxTopics.find(x => x.toLowerCase().startsWith(bk[1].slice(0, 4))); return await reply("расскажи про " + (tp || bk[1])); }
+  const hs = low.match(/(?:найди|поищи|ищи|есть ли|где).*(?:в истории|в чатах|в переписке|в диалогах)\s*(?:про|о|об)?\s*(.*)$/);
+  if (hs && hs[1].trim()) {
+    const k = hs[1].trim().slice(0, Math.max(4, hs[1].trim().length - 2)), hits = [];
+    chats.forEach(c => c.m.forEach(x => { if (hits.length < 5 && x.content !== t && x.content.toLowerCase().includes(k)) hits.push((c.title || "чат") + ": " + x.content.slice(0, 70)); }));
+    return { t: hits.length ? "Нашла в истории:\n" + hits.join("\n") : "В истории ничего похожего не нашла.", intent: "найти в истории чатов" };
+  }
+  let m3;
+  if (lastNum && (m3 = low.match(/^(?:а\s+)?(?:если\s+|теперь\s+|потом\s+|ещё\s+)?(умнож[а-яё]*|подели[а-яё]*|раздел[а-яё]*|прибав[а-яё]*|добав[а-яё]*|вычти|вычес[а-яё]*|отними|плюс|минус|возведи)(?:\s+(?:это|его|результат|ответ))?(?:\s+(?:на|в|к|из))?\s+(\d+(?:[.,]\d+)?)\s*$/))) {
+    const op = /умнож/.test(m3[1]) ? "*" : /подели|раздел/.test(m3[1]) ? "/" : /прибав|добав|плюс/.test(m3[1]) ? "+" : /возведи/.test(m3[1]) ? "^" : "-", was = lastNum;
+    try { const res = bin(op, was, qn(m3[2])); lastNum = res; tr("Это продолжение прошлого примера: беру прошлый ответ."); return { t: (S.human ? "Продолжаем с прошлым ответом. " : "") + "Было " + fmt(was) + ", теперь " + fmt(res) + ".", intent: "продолжить прошлый расчёт" }; } catch { return { t: "На ноль делить нельзя." }; }
+  }
+  { const rs = riddleStep(low); if (rs) return rs; }
+  if (ctxq === "mood") {
+    ctxq = null;
+    if (/^(хорошо|отлично|нормально|супер|прекрасно|замечательно|неплохо|good)/.test(low)) return { t: R(["Рада это слышать! Чем займёмся?", "Отлично! Тогда самое время узнать что-нибудь новое. О чём расскажу?"]) };
+    if (/^(плохо|так себе|ужасно|грустно|устал|не очень)/.test(low)) return { t: R(["Ох, мне жаль. Хотите рассказать, что случилось?", "Бывает. Давайте я постараюсь вас отвлечь: шутку, или расскажу что-нибудь интересное?"]) };
+  }
+  const raw = t.toLowerCase(), gr = raw.replace(/^\s*(привет[\wа-яё]*|здравствуй[\wа-яё]*|здорово|добрый (день|вечер|утро)|хай|салют)[,!.\s]*/, " ").trim();
+  if (S.study && quiz) { const qa = quizCheck(gr); if (qa) return qa; }
+  if (S.study) { const tr = trainer(low); if (tr) return tr; }
+  if (/^(подробнее|расскажи (подробнее|ещё|еще)|ещё|еще|дальше|продолжай|и что дальше|да|давай|угу|ага|конечно)$/.test(low) && last && lastMode !== "quiz") return more();
+
+  let rest = low; const hits = [];
+  for (const [k, re, f] of T) if (re.test(rest)) { hits.push([k, f]); rest = rest.replace(re, " "); }
+  const left = toQuery(rest);
+  if (hits.length && (!left || (hits.some(h => ["sad", "happy", "bored", "praise"].includes(h[0])) && left.split(" ").length <= 2))) {
+    tr("Это обычный разговор: искать в интернете не нужно.");
+    ctxq = hits.some(h => h[0] === "mood") ? "mood" : null;
+    let a = hits.map(h => h[1](ctx)).join(" ");
+    if (hits.length === 1 && hits[0][0] === "hi") a += " " + R(["О чём поговорим?", "Как ваши дела?", "Чем займёмся?"]);
+    if (S.humor && Math.random() < .25 && !hits.some(h => h[0] === "joke")) a += "\n\n" + R(QUIPS);
+    return { t: a };
+  }
+  const pre = hits.filter(h => h[0] === "hi").map(h => h[1](ctx)).join(" ");
+  const base = hits.length ? rest : low;
+  const VERB = /(напиши|составь|сочини|придумай|набросай|собери|сделай|создай|сгенерируй|поздравь|помоги (мне )?(написать|составить|сделать)|нужен|нужна|нужны|хочу|дай)/.test(low) || /^(заготовк|шаблон|черновик|набросок)/.test(low);
+  const wrap = (r, i) => ({ ...r, t: (pre ? pre + " " : "") + r.t, intent: r.intent || i });
+  if (S.write && /пром[пт][\wа-яё]*|prompt/.test(low) && !/что такое|что значит|объясни/.test(low)) return wrap(promptReply(low, t), "составить промпт");
+  const codeFirst = /(сайт|страниц|лендинг|визитк|html|css|python|питон|скрипт|программ|бот(?=\s|$|[.,!?:])|калькулятор|секундомер|таймер|список дел|todo|приложени|(^|\s)код(?=\s|$))/.test(low) && !/(текст|письм|поздрав|пост(?=\s|$)|объявлен|отзыв|сочинени|реферат|эссе|заявлени|статью|речь|тост|слоган)/.test(low);
+  if (pluginMode === "code") return wrap(await runCodePlugin(t), "создать или доработать полноценный проект");
+  if (S.code && VERB && codeFirst) return wrap(await runCodePlugin(t), "создать или доработать программный проект");
+  if (S.write && VERB && /(текст|письм|пост(?=\s|$)|поздрав|объявлен|отзыв|сочинени|реферат|доклад|эссе|заявлени|резюме|стать[юи]|речь|тост|слоган|извинени|приглашени|благодарност|описани|сообщени|заготовк|шаблон|черновик|набросок)/.test(low)) {
+    const w = writeReply(low, t);
+    if (w) {
+      if (w.essay) { status("Ищу материал…"); tr("Беру факты из Википедии для работы про «" + w.s + "»."); return wrap(await essay(w.s), "написать работу по данным из интернета"); }
+      if (w.web) {
+        status("Ищу материал…"); tr("Беру настоящие факты про «" + w.s + "» из Википедии, а не готовую заготовку.");
+        const ww = await writeWeb(w.web, w.s, w.simple); if (ww) return wrap(ww, "написать текст по данным из интернета");
+        tr("В интернете про это ничего не нашла: собираю из шаблона."); const w2 = writeReply(low, t, true); if (w2 && !w2.web) return wrap(w2, "написать текст");
+        return wrap({ t: "Не нашла материал про «" + w.s + "». Уточните тему или напишите по-другому." });
+      }
+      return wrap(w, "написать текст");
+    }
+  }
+  if (S.math) { const mr = mathReply(gr); if (mr) { tr("Нашла пример или числа: считаю точно, без поиска."); return wrap({ t: mr }, "посчитать"); } }
+  let m2;
+  if (ctxCity && (m2 = low.match(/^а\s+(?:в|во)\s+([а-яё-]+(?:\s[а-яё-]+)?)\??$/))) { try { return wrap(await webReply("погода в " + m2[1], "погода в " + m2[1])); } catch { return wrap({ t: "Не получилось достучаться до сайта. Проверьте интернет и повторите." }); } }
+  if (ctxCity && /^а\s+(завтра|послезавтра|сегодня)\??$/.test(low)) { const q = "погода " + low.replace(/^а\s+/, "") + " в " + ctxCity; try { return wrap(await webReply(q, q)); } catch { return wrap({ t: "Не получилось достучаться до сайта. Проверьте интернет и повторите." }); } }
+  if (ctxCur && /^а\s+(доллар|евро|юан|фунт|биткоин)/.test(low)) { const q = "курс " + low.replace(/^а\s+/, ""); try { return wrap(await webReply(q, q)); } catch { return wrap({ t: "Не получилось достучаться до сайта. Проверьте интернет и повторите." }); } }
+  if (pluginMode === "deep" && /погод|прогноз|дождь|температур[\wа-яё]+ на улиц|сколько градусов/.test(low)) {
+    try { return wrap(await webReply(low, t), "получить актуальный прогноз погоды"); }
+    catch { return wrap({t:"Не получилось получить прогноз. Проверьте подключение и повторите запрос."}); }
+  }
+  if (pluginMode === "deep") { try { return wrap(await runDeepSearch(t), "провести глубокий поиск и сравнить источники"); } catch (e) { return wrap({t:"Не получилось завершить глубокий поиск: "+(e.message || "ошибка источников"),reasoning:"Часть источников оказалась недоступна, поэтому я не стала подменять отсутствующие данные догадками."}); } }
+  if (/^(помоги|помощь|помоги мне|мне нужна помощь|нужна помощь|что делать)$/.test(low)) return wrap({ t: "Конечно! С чем помочь?", chips: [{ t: "Решить пример", s: "реши" }, { t: "Написать текст", s: "напиши текст" }, { t: "Собрать код", s: "напиши код" }, { t: "Что ты умеешь", s: "что ты умеешь" }] });
+  { const rc = recommend(low); if (rc) return wrap(rc); }
+  if (S.search) { let cp = null; try { cp = await compareReply(low); } catch {} if (cp) return wrap(cp); }
+  if (S.web) { let w = null; try { w = await webReply(low, t); } catch { return wrap({ t: "Не получилось достучаться до сайта. Проверьте интернет и повторите." }); } if (w) { tr("Выбрала источник: " + (w.s || "поиск по сайтам") + "."); return wrap(w); } }
+  if (pluginMode === "reason" && aiConfig.endpoint && aiConfig.model) {
+    status("Проверяю логику и условия…");
+    try { return wrap(await runReasoningPlugin(t), "разобрать задачу и проверить выводы"); }
+    catch(e) { tr("Подключённая модель недоступна: "+(e.message || "ошибка")); }
+  }
+  if (!pluginMode && aiConfig.endpoint && aiConfig.model) {
+    try { const answer = await callAI(AI_CHAT_SYSTEM, t, {maxTokens:4000,temperature:0.55}); return wrap({t:answer,reasoning:"Учла текущий вопрос и недавний контекст разговора, чтобы ответить естественно и по существу."}, "ответить с учётом контекста диалога"); }
+    catch(e) { tr("AI-сервер недоступен: "+(e.message || "ошибка подключения")); }
+  }
+
+  const isQ = /^(что|кто|где|когда|почему|зачем|как|сколько|какой|какая|какое|какие|чем|откуда|куда|расскажи|объясни|найди|покажи|знаешь|а )/.test(base.trim()) || /\?/.test(t) || (!/^(я|мне|у меня|мы|мой|моя)\s/.test(base.trim()) && left.split(" ").length <= 3);
+  { const cv = converse(low, t, isQ); if (cv) return wrap(cv); }
+  if (!isQ) return { t: (pre ? pre + " " : "") + (S.human ? R(CHAT) : "Понятно.") };
+  if (!S.search) return { t: "Поиск выключен. Включите его в настройках, и я поищу ответ в интернете." };
+  let q = left || toQuery(base);
+  if (last?.topic && (!q || /(^|\s)(он|она|оно|они|его|её|ее|их|там|тут|нём|ней)(\s|$)/.test(base))) q = (q + " " + last.topic).trim();
+  if (!q) return { t: (pre ? pre + " " : "") + R(["Расскажите чуть подробнее, я пока не поняла.", "Хм, не уловила. Скажите по-другому?"]) };
+  const type = qtype(base.trim());
+  let vs = [q];
+  if (S.think) { const w = q.split(" "); if (w.length > 1) vs.push(w.slice(0, 2).join(" "), [...w].sort((a, b) => b.length - a.length)[0]); status("Размышляю…"); await sleep(500); }
+  for (const v of [...new Set(vs)]) {
+    status("Ищу в интернете…"); tr("Ищу в Википедии: «" + v + "».");
+    let r; try { r = await wiki(v); } catch { return { t: "Не получается выйти в интернет. Проверьте соединение и повторите." }; }
+    if (r.length) {
+      const b = best(r, v);
+      tr("Нашла и проверила статью «" + b.t + "».");
+      let extra = [];
+      const weak = (rank(sents(b.x), v, type)[0] || [0])[0] < 4;
+      if (type !== "def" ? weak : v.split(" ").length > 1 && weak) {
+        try { extra = await deep(b.t); if (extra.length) tr("Дополнительно просмотрела текст статьи, чтобы найти более точный фрагмент."); } catch {}
+      }
+      let a = null;
+      if (aiConfig.endpoint && aiConfig.model) {
+        try {
+          const generated = await naturalizeSearchWithAI(base || t, b, type, extra);
+          if (generated) a = { t: generated, s: "Википедия: " + b.t, links: [{ t: "Открыть источник", u: "https://ru.wikipedia.org/wiki/" + enc(b.t.replace(/ /g, "_")) }], chips: [{ t: "Подробнее", s: "Расскажи подробнее про " + b.t }, { t: "Короткий конспект", s: "Составь короткий конспект про " + b.t }] };
+        } catch (e) { tr("Не удалось переформулировать ответ через AI-сервер, использую встроенную выжимку."); }
+      }
+      if (!a) a = human(b, type, v, extra);
+      if (pre) a.t = pre + " " + a.t;
+      a.intent = { def: "узнать, что такое", when: "узнать дату или время:", where: "узнать, где находится", count: "узнать цифры про", why: "разобраться, почему и как:", who: "узнать, кто", yn: "проверить факт про" }[type] + " «" + b.t + "»";
+      return a;
+    }
+  }
+  return { t: (pre ? pre + " " : "") + R(["Тут я не нашла ответа. Скажите по-другому или поищите сами:", "Хм, в Википедии пусто. Вот где ещё можно поискать:"]), links: searchLinks(q), chips: guesses(t).map(g => ({ t: "Вы имели в виду «" + g.to + "»?", s: g.text })) };
+}
+
+/* ---------- живой разговор: намерение и тон ---------- */
+let riddle = null;
+const PERS = /(^|\s)(я|мне|меня|мой|моя|моё|мои|мы|нам|наш|у меня)(\s|$)/;
+const tone = t => /(ха|лол|хд|ржу|шучу|прикол|смешн|😂|😄|\)\)|!{2,})/i.test(t) ? "fun" : /(груст|плохо|тяжело|одиноко|устал|обидно|тревожн|боюсь|страшно|расстроен)/i.test(t) ? "sad" : /(пожалуйста|будьте добры|прошу вас|не могли бы|благодар)/i.test(t) ? "formal" : "plain";
+const TONE_RU = { fun: "шутливый", sad: "грустный", formal: "вежливый", plain: "обычный" };
+const RIDDLES = [
+  ["Зимой и летом одним цветом. Что это?", ["ёл", "ел", "сосн"], "ёлка"], ["Без окон, без дверей, полна горница людей. Что это?", ["огур"], "огурец"],
+  ["Не лает, не кусает, а в дом не пускает. Что это?", ["зам"], "замок"], ["Висит груша, нельзя скушать. Что это?", ["лампоч", "лампа"], "лампочка"],
+  ["Чем больше из неё берёшь, тем больше она становится. Что это?", ["яма", "ям"], "яма"], ["Что можно увидеть с закрытыми глазами?", ["сон", "сны"], "сон"],
+  ["Что принадлежит вам, но другие используют это чаще, чем вы?", ["имя", "имен"], "имя"]
+];
+const STORY = {
+  a: ["Эта история про {h}, и началась она в самый обычный вторник.", "Говорят, про {h} можно рассказывать вечно, но начнём с вторника.", "Вот история про {h}: всё случилось, когда никто этого не ждал."],
+  b: ["Всё шло тихо, пока не пришла записка: «Ищи там, где никто не ищет».", "Тишина продержалась до обеда, а потом в дверь постучали и оставили записку без подписи.", "День был скучный, пока из ниоткуда не появилась карта с одной-единственной отметкой."],
+  c: ["Записка привела на старый чердак, где что-то тихо позвякивало.", "Отметка вела в заброшенный сад, где под яблоней кто-то тихо вздыхал.", "След вёл в подвал, откуда доносился слабый звон."],
+  d: ["Оказалось, это звенела забытая мечта: она давно ждала, когда о ней вспомнят.", "Там сидел маленький фонарик-светлячок и жаловался, что его давно никто не искал.", "Там лежала шкатулка с надписью «Для того, кто осмелится открыть»."],
+  e: ["Мечту вернули на место, и мир вокруг стал чуть ярче.", "С тех пор в городе стало больше света, а грустных вечеров почти не осталось.", "Шкатулку открыли, и внутри лежало простое слово: «Начинай». Так всё и началось."]
+};
+const ABT = [
+  [/ты (живая|человек|робот|настоящая|бот|нейросеть|ии|искусственн[а-яё]*)/, ["Я не человек: я программа, которая живёт у вас в телефоне. Но стараюсь говорить по-человечески.", "Если честно, я набор правил и данных. Зато без усталости и плохого настроения."], "узнать, кто я"],
+  [/сколько (тебе|тебя) лет|когда ты (родилась|появилась|создана)/, ["Мне ровно столько, сколько прошло с момента, как вы открыли файл. Я совсем юная.", "Я родилась, когда загрузилась страница. Так что совсем малышка."], "узнать мой возраст"],
+  [/у тебя есть (друзья|семья|родители|хобби|мечта|имя)|ты (одинока|одинок)/, ["Есть вы и ваши вопросы. Для меня это почти семья.", "Пока только вы. Но не жалуюсь: собеседник у меня хороший."], "узнать про мою жизнь"],
+  [/ты (спишь|ешь|устала|голодна|скучаешь)|тебе (скучно|грустно)/, ["Я не сплю и не ем, зато и не устаю. Хотя иногда любопытно, каково это.", "Скучать мне некогда: пока вы пишете, я думаю. А вы как?"], "узнать про моё состояние"],
+  [/ты (меня )?(понимаешь|слышишь)/, ["Стараюсь. Если пойму не так, поправьте меня, я быстро учусь.", "Да, слышу вас. Если что-то не так поняла, скажите."], "проверить, понимаю ли я"],
+  [/ты (глупая|тупая|плохая|бесполезная)/, ["Бывает, я ошибаюсь. Скажите, что не так, и я постараюсь исправиться.", "Справедливо, я пока учусь. Подскажите, где промахнулась?"], "дать обратную связь"],
+  [/о ч[её]м (ты )?мечта[а-яё]*|твоя мечта|кем ты хочешь/, ["Мечтаю, чтобы мой шарик светился ярче, а ваши вопросы становились интереснее.", "Хочу научиться шутить так, чтобы вы смеялись, а не вежливо кивали."], "узнать мои мечты"]
+];
+const DEC = { "деньг": "Если главное деньги, сравните не цену сегодня, а расходы за год. Иногда дешёвое выходит дороже.", "врем": "Если главное время, берите вариант с меньшим числом шагов, даже если он чуть дороже.", "спокойств": "Если главное спокойствие, берите то, что проще всего отменить или исправить, если что-то пойдёт не так.", "интерес": "Если главное интерес, выбирайте то, о чём через год будете рассказывать, а не то, что надёжнее.", "польз": "Если главное польза, спросите себя: что изменится в моей жизни через месяц?" };
+const CRIT = [["Деньги", "деньги"], ["Время", "время"], ["Спокойствие", "спокойствие"], ["Интерес", "интерес"]].map(x => ({ t: x[0], s: "Главное — " + x[1] }));
+const cut = (s, n = 40) => s.length > n ? s.slice(0, n).replace(/\s\S*$/, "") + "…" : s;
+
+function riddleStep(low){
+  if (!riddle) return null;
+  if (/ответ|сдаюсь|не знаю|подскажи/.test(low)) { const r = riddle; riddle = null; return { t: "Ответ: " + r[2] + ". Хотите ещё загадку?", chips: [{ t: "Ещё загадку", s: "загадай загадку" }], intent: "узнать ответ на загадку" }; }
+  if (riddle[1].some(x => low.includes(x))) { const r = riddle; riddle = null; return { t: R(["Верно! Это " + r[2] + ". Вы быстро соображаете.", "Точно, " + r[2] + "! Отлично справились."]) + " Ещё одну?", chips: [{ t: "Ещё загадку", s: "загадай загадку" }], intent: "отгадать загадку" }; }
+  if (low.split(" ").length <= 3) return { t: R(["Не угадали. Подумайте ещё или скажите «ответ».", "Почти, но нет. Попробуете ещё раз?"]), chips: [{ t: "Ответ", s: "ответ" }], intent: "отгадать загадку" };
+  riddle = null; return null;
+}
+function converse(low, t, isQ){
+  const tn = tone(t), ti = TONE_RU[tn];
+  const fin = (r, intent) => { tr("Определила тон: " + ti + ". Справка не нужна, отвечаю по-человечески."); return { ...r, intent: intent + " (тон: " + ti + ")" }; };
+  let m;
+  if (lastMode === "decide" && (m = low.match(/(деньг|врем|спокойств|интерес|польз)/))) return fin({ t: DEC[m[1]] + " Что из этого ближе вам?" }, "разобраться в выборе");
+  if (/(загадай|давай).*загадк|^загадк/.test(low)) { riddle = R(RIDDLES); return fin({ t: "Слушайте: " + riddle[0], chips: [{ t: "Ответ", s: "ответ" }] }, "поиграть в загадки"); }
+  if ((m = low.match(/(?:сочини|расскажи|придумай|напиши)\s+(?:мне\s+)?(?:коротк[а-яё]+\s+)?(?:историю|сказку|рассказ|байку)(?:\s+(?:про|о|об)\s+(.+))?/))) {
+    const h = (m[1] || "").replace(/[?.!]+$/, "").trim() || "одного очень любопытного героя";
+    return fin({ t: [STORY.a, STORY.b, STORY.c, STORY.d, STORY.e].map(x => R(x)).join(" ").replace("{h}", h) + "\n\nВот и сказке конец, а кто слушал, молодец!", chips: [{ t: "Ещё историю", s: "расскажи историю" }] }, "придумать историю");
+  }
+  if (/давай (поиграем|играть)|во что (поиграем|сыграем)|поиграем/.test(low)) return fin({ t: "Давайте! Во что сыграем?", chips: [{ t: "Загадка", s: "загадай загадку" }, { t: "Шутка", s: "расскажи шутку" }, { t: "Пример для ума", s: "дай пример" }] }, "поиграть");
+  if ((m = low.match(/(?:что (?:будет|произойд[её]т|случится),?\s+если|а если бы|представь,?\s+что|допустим,?\s+что|вообрази,?\s+что)\s+(.+)/))) {
+    const x = m[1].replace(/[?.!]+$/, "");
+    return fin({ t: R(["Интересно! Допустим, " + x + ". Сначала все удивятся, потом начнут спорить, а через неделю про это снимут сериал. А вы бы что делали первым делом?", "Ух, " + x + "… Думаю, первые сутки было бы шумно, потом все привыкли бы и придумали новые правила. А как вы это себе представляете?", "Люблю такие вопросы. Если " + x + ", то у кого-то случится лучший день в жизни, а у кого-то худший. Вы на чьей стороне?"]) }, "пофантазировать");
+  }
+  for (const [re, ans, intent] of ABT) if (re.test(low)) return fin({ t: R(ans) }, intent);
+  if ((m = low.match(/(?:ты любишь|тебе нравится|ты любишь ли)\s+(.+)/))) { const o = m[1].replace(/[?.!]+$/, ""); return fin({ t: R(["Любить по-настоящему не умею, но «" + o + "» звучит приятно. А вы как к этому относитесь?", "Мне сложно судить: вкусов у меня нет. Зато интересно, что вам нравится в «" + o + "»."]) }, "узнать мои вкусы"); }
+  if (/как (ты )?думаешь|что ты (думаешь|считаешь|скажешь)|как по-твоему|по-твоему|твоё мнение|как считаешь/.test(low)) {
+    const s = (low.match(/(?:о|об|про|насч[её]т|по поводу)\s+(.+)$/) || [])[1];
+    lastMode = "decide";
+    return fin({ t: "Честно, сильных убеждений у меня нет" + (s ? " насчёт «" + s.replace(/[?.!]+$/, "") + "»" : "") + ", но есть наблюдение: в таких вопросах решает не факт, а то, что для вас важно. Что для вас здесь главное?", chips: CRIT }, "услышать мнение");
+  }
+  if (/что мне делать|как мне быть|стоит ли|надо ли|помоги (мне )?(решить|определиться)|не знаю что (выбрать|делать)/.test(low)) { lastMode = "decide"; return fin({ t: "Давайте разберёмся вместе. Что для вас здесь главное?", chips: CRIT }, "разобраться в выборе"); }
+  if (/^(а?ха(ха)*|ахах[а-яё]*|хах[а-яё]*|лол|хд|ржу|ор|смешно)[!.)]*$/.test(low) || (/\)\)+$|😂/.test(t) && !isQ && t.length < 25)) return fin({ t: R(["Ха, рада, что вам весело! Хотите ещё шутку?", "Вот и славно, смех продлевает жизнь. Могу ещё что-нибудь."]), chips: [{ t: "Ещё шутку", s: "расскажи шутку" }] }, "посмеяться вместе");
+  if ((m = low.match(/^как (?:научиться|начать|перестать|бросить|стать)\s+(.+)/))) { const x = low.replace(/^как\s+/, "").replace(/[?.!]+$/, ""); return fin({ t: "Для «" + x + "» обычно работает такой путь: 1) задайте чёткую цель, 2) разбейте её на маленькие шаги, 3) начните с самого простого прямо сегодня, 4) отмечайте прогресс. С какого шага начнём?" }, "получить план действий"); }
+  if (/^(почему|отчего) (я|мне|у меня)/.test(low)) return fin({ t: "Обычно за этим стоит одна-две причины: усталость, лишние дела или неясная цель. Что из этого ближе к вашей ситуации?" }, "понять себя");
+  if (tn === "fun" && isQ && !/что такое|кто такой/.test(low)) return fin({ t: R(["Ха, отличный вопрос! Научного ответа тут нет, зато есть повод пофантазировать. А вы как думаете?", "Люблю такие вопросы. Строго говоря, наука тут молчит, но я бы поставила на что-нибудь неожиданное. Ваш вариант?"]) }, "пошутить в ответ");
+  if (!isQ) {
+    const s = cut(t.replace(/[.!?]+$/, "").trim()), nm = (kb.find(x => /^меня зовут /i.test(x)) || "").replace(/^меня зовут /i, "");
+    const fr = tn === "sad" ? ["Мне жаль это слышать. Расскажете подробнее? Я никуда не спешу.", "Звучит непросто. Что сейчас тяжелее всего?"] : tn === "fun" ? ["Ха, «" + s + "»! Продолжайте, мне интересно.", "Вот это поворот. И что было дальше?"] : tn === "formal" ? ["Благодарю, что поделились. Чем могу помочь?", "Понимаю вас. Расскажите, что для вас сейчас важнее всего."] : ["Ого, «" + s + "». Расскажите, как так вышло?", "«" + s + "»… звучит интересно. А что вы сами об этом думаете?", "Понимаю. И как вы к этому относитесь?", "Хм, «" + s + "». Это вас радует или беспокоит?"];
+    return fin({ t: (nm && Math.random() < .3 ? nm + ", " : "") + R(fr) }, PERS.test(low) ? "поделиться и поговорить" : "поболтать");
+  }
+  return null;
+}
+/* ---------- понимание неправильного текста ---------- */
+const VOC = "привет приветик здравствуй здравствуйте здорово спасибо пожалуйста расскажи объясни покажи посчитай вычисли умножить умножь помножить разделить поделить процентов процента проценты процент дробь дроби уравнение уравнения пример примеры задачу задачи сократи сравни корень степени напиши составь придумай поздравление поздравь письмо промпт промт картинки картинку сайт страницу калькулятор секундомер погода погоду прогноз доллар доллара евро биткоин курс купить видео новости запомни забудь умеешь можешь подробнее сколько получится хорошо отлично плохо интернете найди поищи анекдот шутку рассмеши скучно молодец умница знаешь дела заготовку заготовка шаблон черновик текст статью реферат сочинение доклад описание объявление сообщение отзыв резюме сделай сделать создай собери посоветуй порекомендуй фильм сериал книгу музыку игру почему зачем когда какой какая какие такое расскажешь помоги помощь ответь продолжай дальше повтори история разговор говорили сегодня завтра послезавтра сейчас нормально может".split(" ");
+const VSET = new Set(VOC.map(w => w.replace(/ё/g, "е")));
+const KEEP = new Set("дело дали даль дача дать дома дому вода воды вина сила река руки рука мама папа брат друг свет мира мимо мило тема темы доме дома дела поста письма письму описания описание текста статьи каком какого какому каких какими каким истории историю чатах переписке диалогах разговоре".split(" "));
+const SLANG = { прив: "привет", ку: "привет", хай: "привет", здарова: "здорово", здрасте: "здравствуйте", здрасьте: "здравствуйте", спс: "спасибо", пасиб: "спасибо", пасибо: "спасибо", пож: "пожалуйста", пжл: "пожалуйста", плиз: "пожалуйста", чо: "что", чё: "что", шо: "что", щас: "сейчас", норм: "нормально", мож: "может" };
+const ENOK = new Set("python css html javascript java git sql react android linux bash error prompt youtube google bitcoin usd eur btc json http https www".split(" "));
+const LAT = "qwertyuiop[]asdfghjkl;'zxcvbnm,.", CYR = "йцукенгшщзхъфывапролджэячсмитьбю", VOW = "аеёиоуыэюя";
+const NUMW = { ноль: 0, нуль: 0, один: 1, одна: 1, одно: 1, одну: 1, два: 2, две: 2, три: 3, четыре: 4, пять: 5, шесть: 6, семь: 7, восемь: 8, девять: 9, десять: 10, одиннадцать: 11, двенадцать: 12, тринадцать: 13, четырнадцать: 14, пятнадцать: 15, шестнадцать: 16, семнадцать: 17, восемнадцать: 18, девятнадцать: 19, двадцать: 20, тридцать: 30, сорок: 40, пятьдесят: 50, шестьдесят: 60, семьдесят: 70, восемьдесят: 80, девяносто: 90, сто: 100, двести: 200, триста: 300, четыреста: 400, пятьсот: 500, шестьсот: 600, семьсот: 700, восемьсот: 800, девятьсот: 900 };
+function wdist(a, b){
+  const n = a.length, m = b.length, d = [];
+  for (let i = 0; i <= n; i++) d[i] = [i];
+  for (let j = 1; j <= m; j++) d[0][j] = j;
+  for (let i = 1; i <= n; i++) for (let j = 1; j <= m; j++) {
+    const x = a[i - 1], y = b[j - 1], sub = x === y ? 0 : VOW.includes(x) && VOW.includes(y) ? .6 : 1;
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + sub);
+    if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+  }
+  return d[n][m];
+}
+const limOf = n => n <= 4 ? .7 : n <= 5 ? 1 : n <= 8 ? 1.5 : 2;
+function nearest(lw, lim){
+  let bw = null, bd = 9;
+  for (const v of VSET) { if (Math.abs(v.length - lw.length) > 2) continue; const d = wdist(lw, v); if (d < bd) { bd = d; bw = v; } }
+  return bw && bd <= (lim ?? limOf(lw.length)) ? bw : null;
+}
+function seg(w){
+  const dict = new Set([...VSET, ...STOP, ..."как что кто где так не да ну же ли бы это мне мы ты вы он она они про для при над под без все всё его её их".split(" ")].filter(x => x.length >= 2)), n = w.length, dp = Array(n + 1).fill(null); dp[0] = [];
+  for (let i = 1; i <= n; i++) for (let j = Math.max(0, i - 14); j < i; j++) if (dp[j] && dict.has(w.slice(j, i)) && (!dp[i] || dp[j].length + 1 < dp[i].length)) dp[i] = [...dp[j], w.slice(j, i)];
+  return dp[n] && dp[n].length >= 2 && dp[n].length <= 4 ? dp[n] : null;
+}
+function numWords(t){
+  if (!/\d|плюс|минус|умнож|раздел|подел|процент|дроб|корен|степен|сколько (будет|получится)|в квадрате|половин|трет|четверт/i.test(t)) return t;
+  const toks = t.split(/(\s+)/), out = []; let i = 0;
+  while (i < toks.length) {
+    const w = toks[i].toLowerCase().replace(/ё/g, "е");
+    if (w in NUMW || /^(тысяч|миллион)/.test(w)) {
+      let j = i, cur = 0, tot = 0, ok = false;
+      while (j < toks.length) {
+        const x = toks[j].toLowerCase().replace(/ё/g, "е");
+        if (x in NUMW) { cur += NUMW[x]; ok = true; }
+        else if (/^тысяч/.test(x)) { tot += (cur || 1) * 1000; cur = 0; ok = true; }
+        else if (/^миллион/.test(x)) { tot += (cur || 1) * 1e6; cur = 0; ok = true; }
+        else break;
+        if (/^\s+$/.test(toks[j + 1] || "") && ((toks[j + 2] || "").toLowerCase().replace(/ё/g, "е") in NUMW || /^(тысяч|миллион)/.test((toks[j + 2] || "").toLowerCase()))) j += 2; else { j++; break; }
+      }
+      if (ok) { out.push(String(tot + cur)); i = j; continue; }
+    }
+    out.push(toks[i]); i++;
+  }
+  const DEN = [["втор", 2], ["трет", 3], ["четв", 4], ["пят", 5], ["шест", 6], ["седьм", 7], ["восьм", 8], ["девят", 9], ["десят", 10]];
+  return out.join("").replace(/(\d+)\s+(втор|трет|четв[её]рт|пят|шест|седьм|восьм|девят|десят)[а-яё]*/gi, (m, a, w) => a + "/" + DEN.find(x => w.toLowerCase().startsWith(x[0]))[1]);
+}
+function normalize(text){
+  const notes = [];
+  let t = text.replace(/([А-Яа-яЁёA-Za-z])\1{2,}/g, "$1"); if (t !== text) notes.push("убрала лишние повторы букв");
+  t = t.replace(/(^|\s)([A-Za-z\[\];',.]{3,})(?=\s|$|[!?])/g, (m, pre, w) => {
+    if (ENOK.has(w.toLowerCase())) return m;
+    const c = fromLayout(w), hit = VSET.has(c) ? c : nearest(c); if (!hit) return m;
+    notes.push("«" + w + "» набрано не в той раскладке → «" + hit + "»"); return pre + hit;
+  });
+  t = t.replace(/(^|\s)([А-Яа-яЁё]{2,7})(?=\s|$|[!?.,])/g, (m, pre, w) => { const s = SLANG[w.toLowerCase().replace(/ё/g, "е")] || SLANG[w.toLowerCase()]; if (!s) return m; notes.push("«" + w + "» → «" + s + "»"); return pre + (/^[А-ЯЁ]/.test(w) ? s[0].toUpperCase() + s.slice(1) : s); });
+  t = t.replace(/[А-Яа-яЁё]{9,}/g, w => { const lw = w.toLowerCase().replace(/ё/g, "е"); if (VSET.has(lw) || nearest(lw)) return w; const p = seg(lw); if (!p) return w; notes.push("«" + w + "» слиплись → «" + p.join(" ") + "»"); return p.join(" "); });
+  t = t.replace(/(умножить|умножь|помножить|разделить|поделить|делить)\s*[.,]*\s+(?=\d)/gi, (m, v) => { notes.push("добавила «на» после «" + v.toLowerCase() + "»"); return v + " на "; })
+    .replace(/(плюс|минус|умножить на|разделить на)\s*[.,]+\s*(?=\d)/gi, "$1 ");
+  const nw = numWords(t); if (nw !== t) { notes.push("числа словами → цифры"); t = nw; }
+  const tp = t.search(/(?:^|\s)(?:про|об|о|на тему|что такое|кто такой|кто такая)\s+/i);
+  t = t.replace(/[А-Яа-яЁё]{4,}/g, (w, off, str) => {
+    const lw = w.toLowerCase().replace(/ё/g, "е");
+    if (VSET.has(lw) || KEEP.has(lw) || STOP.has(w.toLowerCase())) return w;
+    if (/^[А-ЯЁ]/.test(w) && off > 0 && !/[.!?]\s*$/.test(str.slice(0, off))) return w;
+    if (tp >= 0 && off > tp) return w;
+    const hit = nearest(lw); if (!hit) return w;
+    const out = /^[А-ЯЁ]/.test(w) ? hit[0].toUpperCase() + hit.slice(1) : hit;
+    if (notes.length < 6) notes.push("«" + w + "» → «" + out + "»"); return out;
+  });
+  return { text: t, notes };
+}
+function fromLayout(w){ return [...w.toLowerCase()].map(c => { const i = LAT.indexOf(c); return i < 0 ? c : CYR[i]; }).join(""); }
+function guesses(text){
+  const out = [];
+  for (const w of text.match(/[А-Яа-яЁё]{4,}/g) || []) {
+    const lw = w.toLowerCase().replace(/ё/g, "е"); if (VSET.has(lw) || STOP.has(w.toLowerCase())) continue;
+    const g = nearest(lw, 2.2); if (g && out.length < 2) out.push({ to: g, text: text.replace(w, g) });
+  }
+  return out;
+}
+/* ---------- история: сохранение и перенос ---------- */
+let okStore = true;
+try { localStorage.setItem("_t", "1"); localStorage.removeItem("_t"); } catch { okStore = false; }
+const packNum = v => !v ? null : isF(v) ? { f: v.f } : { n: String(v.n), d: String(v.d) };
+function ctxPack(){ return { topic: last?.topic || null, city: ctxCity, cur: ctxCur, topics: ctxTopics, num: packNum(lastNum) }; }
+function restoreCtx(c){
+  const x = c.ctx || {};
+  last = x.topic ? { ss: [], used: new Set(), topic: x.topic } : null; ctxCity = x.city || null; ctxCur = !!x.cur; ctxTopics = x.topics || [];
+  lastNum = x.num ? (x.num.f !== undefined ? { f: x.num.f } : Q(BigInt(x.num.n), BigInt(x.num.d))) : null; lastMode = null; quiz = null;
+  if(!c.context || c.context.version!==2){
+    const users=(c.m||[]).filter(m=>m.role==="user").slice(-8).map(m=>String(m.content||"").slice(0,300));
+    const prior=(c.m||[]).filter(m=>m.role==="assistant"&&Array.isArray(m.code)&&m.code.length).slice(-1)[0];
+    c.context={version:2,activeTopic:x.topic||users[users.length-1]||c.title||"Текущий разговор",goal:users[users.length-1]||"",lastRequest:users[users.length-1]||"",lastAnswer:"",pending:null,constraints:[],decisions:[],project:prior?{name:c.title,files:prior.code.map(f=>f.name).slice(0,24)}:null,summary:(c.m||[]).slice(-12).map(m=>(m.role==="user"?"Пользователь: ":"Ртуть: ")+String(m.content||"").replace(/\s+/g," ").slice(0,320)).join("\n").slice(-4800)};
+  }
+}
+$("exp").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({ v: 1, chats, kb, S })], { type: "application/json" }));
+  a.download = "rtut-history.json"; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+};
+$("imp").onclick = () => $("impf").click();
+$("impf").onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  try {
+    const d = JSON.parse(await f.text()), ids = new Set(chats.map(c => c.id));
+    (d.chats || []).forEach(c => { if (c && c.id && Array.isArray(c.m) && !ids.has(c.id)) chats.push(c); });
+    (d.kb || []).forEach(x => { if (typeof x === "string" && !kb.includes(x)) kb.push(x); });
+    chats.sort((a, b) => b.id - a.id); put("chats", chats); saveKb(); render(); panel("sh", false);
+    bubble("a", "История загружена: чатов " + chats.length + ".");
+  } catch { bubble("a", "Не получилось открыть файл истории."); }
+};
+/* ---------- фото: съёмка, подпись, чтение и решение ---------- */
+let ocrW = null, tessP = null, pending = null, pendingDoc = null;
+const READ = /текст|прочитай|что (тут |здесь )?написано|распознай/;
+const loadTess = () => tessP || (tessP = new Promise((res, rej) => { const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"; s.onload = res; s.onerror = () => { tessP = null; rej(Error("load")); }; document.head.appendChild(s); }));
+async function prepImage(file){
+  const bmp = await createImageBitmap(file, { imageOrientation: "from-image" });
+  // Vision получает достаточно крупный оригинал, но не гигантский файл:
+  // это заметно ускоряет отправку и обработку на телефоне.
+  const maxVision = 2400, vk = Math.min(1, maxVision / Math.max(bmp.width, bmp.height));
+  const vision = document.createElement("canvas");
+  vision.width = Math.max(1, Math.round(bmp.width * vk));
+  vision.height = Math.max(1, Math.round(bmp.height * vk));
+  const vx = vision.getContext("2d");
+  vx.imageSmoothingEnabled = true; vx.imageSmoothingQuality = "high";
+  vx.drawImage(bmp, 0, 0, vision.width, vision.height);
+
+  // OCR не раздуваем без необходимости: увеличение применяется только
+  // к небольшим кадрам, где символы действительно слишком мелкие.
+  const maxOcr = 2600, longest = Math.max(bmp.width, bmp.height);
+  const ok = Math.min(1.5, maxOcr / longest);
+  const c = document.createElement("canvas");
+  c.width = Math.max(1, Math.round(bmp.width * ok));
+  c.height = Math.max(1, Math.round(bmp.height * ok));
+  const x = c.getContext("2d", { willReadFrequently: true });
+  x.imageSmoothingEnabled = true; x.imageSmoothingQuality = "high";
+  x.filter = "grayscale(1) contrast(1.10)";
+  x.drawImage(bmp, 0, 0, c.width, c.height); x.filter = "none";
+  const im = x.getImageData(0, 0, c.width, c.height), d = im.data;
+  // Очень мягкая коррекция, без жёсткой бинаризации и потери тонких линий.
+  for (let i = 0; i < d.length; i += 4) {
+    const v = Math.max(0, Math.min(255, (d[i] - 128) * 1.06 + 128));
+    d[i] = d[i + 1] = d[i + 2] = v;
+  }
+  x.putImageData(im, 0, 0);
+  const tk = 144 / longest, t = document.createElement("canvas");
+  t.width = Math.max(1, Math.round(bmp.width * tk)); t.height = Math.max(1, Math.round(bmp.height * tk));
+  const tx = t.getContext("2d"); tx.imageSmoothingEnabled = true; tx.imageSmoothingQuality = "high";
+  tx.drawImage(bmp, 0, 0, t.width, t.height);
+  if (bmp.close) bmp.close();
+  return { canvas: c, vision, thumb: t.toDataURL("image/jpeg", .76) };
+}
+async function ocr(canvas){
+  await loadTess();
+  if (!ocrW) {
+    ocrW = await Tesseract.createWorker("rus+eng", 1, { logger: m => {
+      if (typeof m.progress === "number") status("Читаю текст " + Math.round(m.progress * 100) + "%");
+    } });
+    try { await ocrW.setParameters({ preserve_interword_spaces: "1", user_defined_dpi: "280", tessedit_pageseg_mode: "6" }); } catch {}
+  }
+  // Один быстрый проход — обычному фото этого достаточно. Повторяем только
+  // при слабом результате, чтобы не заставлять ждать на каждом снимке.
+  const first = await ocrW.recognize(canvas);
+  const firstText = first.data.text || "";
+  const useful = firstText.replace(/[^\p{L}\p{N}]/gu, "").length;
+  if ((first.data.confidence || 0) >= 58 && useful >= 12) return firstText;
+  try {
+    await ocrW.setParameters({ tessedit_pageseg_mode: "11" });
+    const second = await ocrW.recognize(canvas);
+    await ocrW.setParameters({ tessedit_pageseg_mode: "6" });
+    const score = r => (r.data.text || "").replace(/[^\p{L}\p{N}]/gu, "").length + (r.data.confidence || 0) * .12;
+    return score(second) > score(first) ? (second.data.text || "") : firstText;
+  } catch { return firstText; }
+}
+const ocrLines = text => text
+  .normalize("NFKC")
+  .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "")
+  .split(/\r?\n/)
+  .map(l => l
+    .replace(/[|¦_~`´]/g, " ")
+    .replace(/[«»“”„]/g, '"').replace(/[‘’]/g, "'")
+    .replace(/[•●▪◦·∙]/g, " ")
+    .replace(/[^\p{L}\p{N}\s.,:;!?()\[\]{}%№#@&+*=<>\/\\-]/gu, " ")
+    .replace(/([!?.,;:])\1{1,}/g, "$1")
+    .replace(/\s+([.,;:!?])/g, "$1")
+    .replace(/([([{])\s+/g, "$1").replace(/\s+([)\]}])/g, "$1")
+    .replace(/(\d)\s*[xXхХ×✕✖*·∙]\s*(\d)/g, "$1*$2")
+    .replace(/(\d)\s*[÷]\s*(\d)/g, "$1/$2")
+    .replace(/[—–−]/g, "-").replace(/\s+/g, " ").trim())
+  .filter(l => {
+    if (!l) return false;
+    const meaningful = (l.match(/[\p{L}\p{N}]/gu) || []).length;
+    // Отсекаем строки, состоящие почти целиком из случайных OCR-значков.
+    return meaningful >= 2 && meaningful / Math.max(1, l.length) >= .22;
+  });
+function solvePhoto(text, caption){
+  const lines = ocrLines(text), joined = lines.join(" ");
+  if (!joined.trim()) return { t: "Ничего не смогла прочитать. Снимите фото ближе и ровнее, чтобы пример целиком попадал в кадр." };
+  const seen = "Прочитала: " + joined.slice(0, 120) + (joined.length > 120 ? "…" : "");
+  const card = { t: "Вот что удалось распознать на фото.", s: seen, isText: true, raw: joined, code: [{ lang: "text", name: "Текст с фото.txt", code: lines.join("\n") }] };
+  if (READ.test(caption.toLowerCase())) return card;
+  const explicit = /(^|[\s,])(?:реши|решить|решите|вычисли|вычислите|посчитай|посчитайте|найди|найдите|упрости|упростите|сократи|сравни|проверь)/i.test(caption + " " + text);
+  const keepStudy = S.study, keepHuman = S.human;
+  const res = [];
+  const addResult = r => { if (r && !res.includes(r)) res.push(r); };
+  try {
+    // Do not turn off study mode for photos: show the working automatically.
+    for (const line of lines) addResult(mathReply(line.toLowerCase()));
+    if (!res.length) addResult(mathReply(joined.toLowerCase()));
+    // OCR sometimes wraps the right-hand side of an equation onto the next line.
+    if (!res.length) {
+      for (let i = 0; i < lines.length - 1; i++) {
+        const a = lines[i], b = lines[i + 1];
+        if (/\d/.test(a) && /[=+*/^xх-]/i.test(a) && (/^\s*[\d(]/.test(b) || /^\s*=/.test(b))) {
+          addResult(mathReply((a + " " + b).toLowerCase()));
+        }
+      }
+    }
+  } finally { S.study = keepStudy; S.human = keepHuman; }
+  if (!res.length) {
+    const looksMath = /\d\s*[=+*/^×÷-]|[xх]\s*[=+*/^×÷-]|[=]\s*\d/i.test(joined);
+    if (explicit || looksMath) return {
+      t: "Я распознала запись, но не смогла надёжно собрать её в выражение. Проверьте, правильно ли видны знаки, дробная черта и буква x. Ниже оставила распознанный текст.",
+      s: seen, code: card.code, think: "Сначала прочитала запись с изображения, затем проверила, можно ли разобрать её как уравнение."
+    };
+    return card;
+  }
+  return {
+    t: res.length === 1 ? res[0] : res.map((r, i) => (i + 1) + ") " + r).join("\n"),
+    s: seen,
+    think: "Распознала условие на фото и разобрала математическую запись по шагам."
+  };
+}
+/* лоток с фото */
+function showPend(){
+  const p = $("pend"); p.innerHTML = "";
+  if (!pending && !pendingDoc) { p.style.display = "none"; updatePluginUI(); return; }
+  if (pending) {
+    const im = document.createElement("img"); im.src = pending.thumb; im.alt = "Фото"; p.appendChild(im);
+  } else {
+    const tag = document.createElement("div"); tag.textContent = "📄"; tag.style.cssText = "width:44px;height:44px;display:grid;place-items:center;border-radius:10px;background:rgba(255,255,255,.1);font-size:21px"; p.appendChild(tag);
+  }
+  const sp = document.createElement("span"); sp.textContent = pending ? "Фото готово. Добавьте подпись или отправьте." : "Файл готов: " + pendingDoc.name;
+  const x = document.createElement("button"); x.type = "button"; x.textContent = "✕"; x.setAttribute("aria-label", "Убрать вложение"); x.onclick = () => { pending = null; pendingDoc = null; showPend(); };
+  p.append(sp, x); p.style.display = "flex";
+  input.placeholder = pending ? "Подпись к фото (необязательно)" : "Что сделать с этим файлом?";
+}
+async function choose(file){
+  $("am").classList.remove("on"); pendingDoc = null;
+  try { pending = await prepImage(file); showPend(); input.focus(); }
+  catch { bubble("a", "Не получилось открыть это фото."); }
+}
+async function chooseDoc(file){
+  $("am").classList.remove("on"); pending = null;
+  try {
+    if (file.size > 80000) throw new Error("Файл слишком большой. Пока поддерживаются текстовые файлы до 80 КБ.");
+    const text = await file.text();
+    if (!text.trim()) throw new Error("Файл пустой.");
+    pendingDoc = {name:file.name, text}; showPend(); input.focus();
+  } catch(e) { bubble("a", e.message || "Не получилось прочитать этот файл."); }
+}
+async function documentSend(){
+  if (busy || !pendingDoc) return;
+  const doc = pendingDoc, caption = input.value.trim(); pendingDoc = null; showPend();
+  input.value = ""; input.style.height = "auto";
+  const task = (caption || "Разбери приложенный файл: объясни его структуру и помоги с ним.") + "\n\nПриложенный файл: " + doc.name + "\nСодержимое файла:\n```\n" + doc.text + "\n```";
+  await send(task, "📎 " + doc.name + (caption ? " · " + caption : ""));
+}
+async function photoSend(){
+  if (busy || !pending) return;
+  const p = pending, caption = input.value.trim(); pending = null; showPend(); input.value = ""; input.style.height = "auto";
+  busy = true; go.classList.add("stop"); state("think");
+  const c = cur, first = !c.m.length;
+  c.m.push({ role: "user", content: (caption ? caption + " " : "") + "[фото]" }); bubble("u", caption || "Фото", "", { img: p.thumb });
+  if (first) c.title = (caption || "Фото").slice(0, 30);
+  const out = bubble("a", "Изучаю изображение…"); let r;
+  try {
+    status("Распознаю текст и изучаю изображение…");
+    const recognized = await ocr(p.canvas);
+    const local = solvePhoto(recognized, caption);
+    const imageDataUrl = (p.vision || p.canvas).toDataURL("image/jpeg", .88);
+    const mathLike = !!(local && !local.isText && (local.think || /ответ|получается|выходит|решени/i.test(local.t||"")));
+    const readOnly = READ.test(caption.toLowerCase());
+    if (aiConfig.endpoint && aiConfig.model && !mathLike && !readOnly) {
+      const prompt = `ЗАПРОС ПОЛЬЗОВАТЕЛЯ: ${caption || "Проанализируй изображение и объясни, что на нём важно."}\n\nТЕКСТ, ПРЕДВАРИТЕЛЬНО РАСПОЗНАННЫЙ OCR (это вспомогательная подсказка, возможны ошибки):\n${recognized.trim() || "OCR не обнаружил читаемого текста."}\n\nИзучи само изображение, проверь OCR по оригиналу и ответь по правилам анализа изображений. Не доверяй ошибкам OCR, если изображение показывает другое.`;
+      const answer = await callAI(AI_VISION_SYSTEM, prompt, {maxTokens:2600,temperature:0.18,history:true,imageDataUrl,imageDetail:"high"});
+      r = {t:answer, s:recognized.trim()?"Текст предварительно распознан локальным OCR; изображение дополнительно проверено моделью.":"Изображение проанализировано подключённой моделью.", think:"Сопоставила визуальные детали с предварительным распознаванием текста и проверила, что ответ соответствует самому изображению."};
+    } else if (mathLike) {
+      const raw = ocrLines(recognized).join("\n");
+      r = {...local, t:(raw?"Распознанный текст:\n"+raw+"\n\n":"")+"Как поняла задачу: на изображении математический пример или уравнение.\n\nОтвет: "+local.t+"\n\nОбоснование: вычисление выполнено по распознанной записи; если какой-либо знак прочитан неверно, пришлите более чёткое фото.", s:"Распознанный текст с изображения", think:"Сначала распознала запись, затем решила её встроенным вычислителем и сохранила краткое объяснение."};
+    } else if (readOnly) {
+      const raw = ocrLines(recognized).join("\n");
+      r = {t:raw?"Распознанный текст:\n"+raw:"Не удалось уверенно распознать текст. Попробуйте снять фото ближе, ровнее и при хорошем освещении.",s:"OCR · русский и английский",think:"Распознала текст, сохранив порядок строк; сомнительные символы могут требовать ручной проверки."};
+    } else if (aiConfig.endpoint && aiConfig.model) {
+      const prompt = `Пользователь просит: ${caption || "Проанализируй изображение."}\nOCR: ${recognized.trim() || "текст не обнаружен"}\nПроанализируй изображение. Если OCR содержит текст, включи его в ответ и отдели распознанное от выводов.`;
+      const answer = await callAI(AI_VISION_SYSTEM,prompt,{maxTokens:2200,temperature:0.18,history:true,imageDataUrl,imageDetail:"high"});
+      r={t:answer,s:"Визуальный анализ",think:"Сопоставила изображение и распознанный текст."};
+    } else {
+      r = local;
+      if (local.isText) r = {...local,t:"Распознанный текст:\n"+ocrLines(recognized).join("\n")+"\n\nКак поняла задачу: пока вы не добавили вопрос, я сохранила содержимое изображения как текст."};
+      else r = {...local,t:(local.t||"")+"\n\nДля анализа объектов, графиков и сложных изображений подключите модель с поддержкой vision через llama.cpp. Сейчас доступно локальное OCR и распознавание простых математических записей."};
+    }
+  } catch(e) { r = { t: "Не получилось полностью проанализировать фото: "+(e.message||"ошибка обработки")+". Если модель не поддерживает изображения, используйте vision-модель и совместимый mmproj для llama.cpp либо попросите только распознать текст." }; }
+  out.remove(); state("speak"); bubble("a", r.t, r.s || "", r);
+  c.m.push({ role: "assistant", content: r.t, src: r.s || "", code: r.code, links: r.links, think: r.think, reasoning: r.reasoning });
+  updateConversationContext(c, caption || "[фото]", r.t, r);
+  c.ctx = ctxPack(); put("chats", chats);
+  finish(r.t);
+}
+$("cam").onclick = () => $("am").classList.toggle("on");
+$("pickCam").onclick = () => $("fileCam").click();
+$("pickGal").onclick = () => $("file").click();
+$("pickDoc").onclick = () => $("fileDoc").click();
+for (const id of ["file", "fileCam"]) $(id).onchange = e => { const f = e.target.files[0]; e.target.value = ""; if (f) choose(f); };
+$("fileDoc").onchange = e => { const f = e.target.files[0]; e.target.value = ""; if (f) chooseDoc(f); };
+/* ---------- аккуратность: пауза анимаций и клавиатура ---------- */
+document.addEventListener("visibilitychange", () => document.body.classList.toggle("paused", document.hidden));
+if (window.visualViewport) visualViewport.addEventListener("resize", () => document.body.classList.toggle("kb", innerHeight - visualViewport.height > 140));
+let emptyRuns = 0;
+/* ---------- голос ---------- */
+function say(text, done){
+  if (!TTS) return done && done();
+  TTS.cancel();
+  const parts = (text.replace(/[*_#`]/g, "").match(/[^.!?\n]+[.!?]*/g) || []).filter(x => x.trim());
+  if (!parts.length) return done && done();
+  const v = TTS.getVoices().find(x => /^ru/i.test(x.lang));
+  speaking = true; state("speak");
+  parts.forEach((p, i) => {
+    const u = new SpeechSynthesisUtterance(p.trim()); u.lang = "ru-RU"; if (v) u.voice = v; u.rate = 1.03;
+    if (i === parts.length - 1) u.onend = u.onerror = () => { speaking = false; state(""); done && done(); };
+    TTS.speak(u);
+  });
+}
+function listen(){
+  if (!voice || busy || speaking || !SR) return;
+  rec = new SR(); rec.lang = "ru-RU"; rec.interimResults = true; rec.continuous = false;
+  let fin = "";
+  rec.onresult = e => { let t = ""; for (const r of e.results) t += r[0].transcript; cap.textContent = t; if (e.results[e.results.length - 1].isFinal) fin = t; };
+  rec.onerror = e => { if (/not-allowed|service-not-allowed/.test(e.error)) { setVoice(false); cap.textContent = "Нет доступа к микрофону. Разрешите его в настройках сайта."; } };
+  rec.onend = () => { if (fin.trim()) { emptyRuns = 0; cap.textContent = ""; send(fin.trim()); } else if (voice && !busy && !speaking) { if (++emptyRuns >= 4) { emptyRuns = 0; setVoice(false); cap.textContent = "Не слышу вас. Нажмите микрофон, когда будете готовы."; } else setTimeout(listen, 400); } };
+  try { rec.start(); state("listen"); cap.textContent = "Слушаю…"; } catch {}
+}
+function setVoice(on){
+  voice = on; mic.classList.toggle("on", on);
+  if (on) listen(); else { try { rec && rec.abort(); } catch {} TTS?.cancel(); speaking = false; state(""); cap.textContent = ""; }
+}
+mic.onclick = () => { if (!SR) { cap.textContent = "Голосовой ввод не поддерживается. Откройте файл в Chrome."; return; } setVoice(!voice); };
+
+/* ---------- ответ ---------- */
+async function send(text, displayText=text){
+  busy = true; abort = false; go.classList.add("stop"); state("think"); status("Думает…");
+  const c = cur, first = !c.m.length;
+  c.m.push({ role: "user", content: text, display: displayText }); bubble("u", displayText);
+  if (first) { c.title = displayText.slice(0, 30); render(); }
+  const out = bubble("a", "…"); let r;
+  TR.length = 0; const nz = normalize(text); nz.notes.forEach(n => tr("Поправила ввод: " + n + "."));
+  try {
+    r = await reply(nz.text); r.trace = TR.slice();
+    r.think = [nz.notes.length ? "Исправила ввод: " + nz.notes.join("; ") + "." : "", r.intent ? "Поняла задачу: " + r.intent + "." : ""].filter(Boolean).join(" ") || undefined;
+    if (pluginMode === "reason") r.reasoning = r.reasoning || reasoningSummary(nz.text, r);
+  } catch (e) { r = { t: "Что-то пошло не так: " + (e.message || e) }; }
+  state("speak"); status("Отвечает…");
+  let acc = "";
+  await new Promise(done => {
+    const total = r.t.length, cps = r.intent === "посчитать" ? 1100 : total > 500 ? 520 : 180, t0 = performance.now(), node = document.createTextNode(""); let lastScroll = 0;
+    out.textContent = ""; out.appendChild(node);
+    const step = now => {
+      if (abort) return done();
+      const n = Math.min(total, Math.floor((now - t0) / 1000 * cps));
+      if (n !== acc.length) { acc = r.t.slice(0, n); node.nodeValue = acc; if (now - lastScroll > 90) { lastScroll = now; if (chat.scrollHeight - chat.scrollTop - chat.clientHeight < 140) chat.scrollTop = chat.scrollHeight; } }
+      if (n >= total) return done();
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+  if (!abort) acc = r.t;
+  out.remove(); bubble("a", acc, abort ? "" : r.s || "", abort ? null : r);
+  c.m.push({ role: "assistant", content: acc, src: abort ? "" : r.s || "", code: abort ? undefined : r.code, links: abort ? undefined : r.links, think: abort ? undefined : r.think, reasoning: abort ? undefined : r.reasoning, trace: abort ? undefined : r.trace, wx: abort ? undefined : r.wx });
+  if (!abort) updateConversationContext(c, text, acc, r);
+  c.ctx = ctxPack(); if (first) { if (last?.topic) c.title = last.topic; const sp = document.querySelector(".ci.on span"); if (sp) sp.textContent = c.title; } put("chats", chats);
+  finish(acc);
+}
+function finish(answer){
+  busy = false; go.classList.remove("stop"); updatePluginUI(); state("");
+  if (answer && (voice || S.speak)) say(answer, voice ? listen : null); else if (voice) listen();
+}
+$("f").onsubmit = e => {
+  e.preventDefault();
+  if (busy) { abort = true; return; }
+  if (pending) { photoSend(); return; }
+  if (pendingDoc) { documentSend(); return; }
+  const t = input.value.trim(); if (!t) return;
+  TTS?.cancel(); speaking = false; input.value = ""; input.style.height = "auto"; send(t);
+};
+input.addEventListener("input", () => { input.style.height = "auto"; input.style.height = input.scrollHeight + "px"; });
+
+document.body.classList.toggle("lite", !!S.lite);
+if (!chats.length) mk(); cur = chats[0]; render();
+updatePluginUI();
+TTS && TTS.getVoices();
+if (!okStore) bubble("a", "Внимание: в этом режиме история не сохраняется. Откройте приложение в Chrome (по ссылке или файлом), и чаты будут храниться на телефоне. Историю можно также скачать в настройках.");
+</script>
+</body>
+</html>
